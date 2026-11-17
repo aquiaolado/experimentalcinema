@@ -44,6 +44,15 @@
   .film .tt{font-family:var(--serif);font-size:20px}
   .film .dd{color:var(--dim)}
   .film a{grid-row:span 2;align-self:center;font-size:12px}
+  .guide{list-style:none;border-top:1px solid var(--line);margin-top:10px}
+  .guide li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .guide li > a{font-family:var(--serif);font-size:22px;text-decoration:none;line-height:1.15}
+  .guide li > a::after{content:" ↗";font-family:var(--mono);font-size:12px;color:var(--accent)}
+  .guide li > a:hover{color:var(--accent)}
+  .guide .where{color:var(--dim);font-size:11.5px;text-align:right;align-self:baseline}
+  .guide p{grid-column:1/-1;margin:4px 0 0;font-size:13px;color:#c9c4b9}
+  .page .small{font-size:12.5px;color:var(--dim);margin-top:8px}
+  @media (max-width:600px){.guide li{grid-template-columns:1fr}.guide .where{text-align:left}}
   .foot{margin-top:56px;font-size:12px;color:var(--dim);border:1px dashed var(--line);padding:12px 14px}
   main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0;min-height:calc(100vh - 64px)}
   @media (max-width:900px){main{grid-template-columns:1fr}}
@@ -103,7 +112,7 @@
     <a href="#canal" data-v="canal" class="on">Canal</a>
     <a href="#percurso" data-v="percurso">Percurso</a>
     <span title="Em construção">Conceitos</span>
-    <span title="Em construção">Onde ver</span>
+    <a href="#onde-ver" data-v="onde">Onde ver</a>
   </nav>
 </header>
 
@@ -146,7 +155,7 @@
     </div>
     <div class="note">
       A emissão é a mesma para toda a gente, como na televisão: quem entra agora apanha o filme a meio. Os filmes são mudos e passam em silêncio: as músicas acrescentadas às cópias que circulam são recentes e podem ter direitos de autor.
-      <div style="margin-top:8px;opacity:.6">v. 17-11-2026 · 4</div>
+      <div style="margin-top:8px;opacity:.6">v. 17-11-2026 · 5</div>
     </div>
   </aside>
 </main>
@@ -215,6 +224,59 @@
   </article>
 
   <p class="foot">Todos os filmes do percurso estão em domínio público na União Europeia: passaram mais de 70 anos sobre a morte dos seus autores. Os outros títulos referidos no texto são mencionados como contexto e não passam no canal.</p>
+</section>
+
+<section class="page" id="v-onde" hidden>
+  <div class="kicker">Onde ver</div>
+  <h1>O cinema experimental<br><i>não acabou em 1929</i></h1>
+  <p class="lede">O canal começa pelos clássicos, mas o cinema experimental continua a ser feito, e quase nunca chega às salas comerciais nem às grandes plataformas. Vive em festivais, em distribuidoras especializadas, em cinematecas e em alguns sítios na internet. Este guia é um ponto de partida.</p>
+
+  <h3>Festivais em Portugal</h3>
+  <ul class="guide">
+    <li><a href="https://curtas.pt" target="_blank" rel="noopener">Curtas Vila do Conde</a><span class="where">Vila do Conde · julho</span><p>Festival internacional de curtas-metragens, com décadas de atenção ao cinema de autor e às formas mais livres. Um dos sítios em Portugal onde mais se vê cinema experimental numa sala.</p></li>
+    <li><a href="https://indielisboa.com" target="_blank" rel="noopener">IndieLisboa</a><span class="where">Lisboa · fim de abril e início de maio</span><p>Festival de cinema independente, com secções que acolhem filmes de risco, híbridos e de vanguarda, ao lado das competições de longas e curtas.</p></li>
+    <li><a href="https://doclisboa.org" target="_blank" rel="noopener">Doclisboa</a><span class="where">Lisboa · outubro</span><p>Festival internacional de cinema documental, entendido no sentido largo: muitos dos filmes estão na fronteira entre o documentário, o ensaio e o experimental.</p></li>
+    <li><a href="https://portopostdoc.com" target="_blank" rel="noopener">Porto/Post/Doc</a><span class="where">Porto · novembro</span><p>Festival de cinema do real, com programação que cruza documentário, cinema de arquivo e trabalho experimental.</p></li>
+  </ul>
+
+  <h3>Festivais internacionais</h3>
+  <ul class="guide">
+    <li><a href="https://www.kurzfilmtage.de" target="_blank" rel="noopener">Kurzfilmtage Oberhausen</a><span class="where">Oberhausen, Alemanha · fim de abril e início de maio</span><p>Um dos festivais de curtas mais antigos do mundo, fundado em 1954. Foi aqui que, em 1962, um grupo de jovens realizadores assinou o Manifesto de Oberhausen, ponto de partida do Novo Cinema Alemão.</p></li>
+    <li><a href="https://iffr.com/en" target="_blank" rel="noopener">IFFR</a><span class="where">Roterdão, Países Baixos · fim de janeiro e início de fevereiro</span><p>O Festival Internacional de Cinema de Roterdão tem uma longa tradição de programação arriscada, com secções dedicadas a curtas, instalações e cinema de artista.</p></li>
+    <li><a href="https://www.aafilmfest.org" target="_blank" rel="noopener">Ann Arbor Film Festival</a><span class="where">Ann Arbor, Estados Unidos · março</span><p>Fundado em 1963 por George Manupelli, é o festival de cinema experimental mais antigo da América do Norte.</p></li>
+    <li><a href="https://imagesfestival.com" target="_blank" rel="noopener">Images Festival</a><span class="where">Toronto, Canadá</span><p>Festival dedicado ao cinema independente e às artes da imagem em movimento, do filme em película à instalação.</p></li>
+    <li><a href="https://www.courtisane.be" target="_blank" rel="noopener">Courtisane</a><span class="where">Gante, Bélgica · primavera</span><p>Festival e plataforma para cinema, vídeo e artes audiovisuais, com programação muito cuidada de cinema experimental e ensaístico.</p></li>
+    <li><a href="https://mediacityfilmfestival.com" target="_blank" rel="noopener">Media City Film Festival</a><span class="where">Windsor, Canadá, e Detroit, Estados Unidos</span><p>Festival internacional de cinema e vídeo experimental, dos mais respeitados na sua área.</p></li>
+  </ul>
+
+  <h3>Distribuidoras</h3>
+  <p class="small">Quem faz cinema experimental raramente tem distribuidor comercial. Estas estruturas guardam os filmes, alugam cópias a festivais, escolas e salas, e muitas mantêm catálogos que se podem explorar online.</p>
+  <ul class="guide">
+    <li><a href="https://lightcone.org" target="_blank" rel="noopener">Light Cone</a><span class="where">Paris</span><p>Distribuição, difusão e preservação de cinema experimental. Um dos maiores catálogos do mundo.</p></li>
+    <li><a href="https://lux.org.uk" target="_blank" rel="noopener">LUX</a><span class="where">Londres</span><p>Agência dedicada à imagem em movimento de artistas, com uma coleção histórica do cinema experimental britânico.</p></li>
+    <li><a href="https://canyoncinema.com" target="_blank" rel="noopener">Canyon Cinema</a><span class="where">São Francisco</span><p>Cooperativa fundada por cineastas nos anos 1960, central para o cinema experimental norte-americano.</p></li>
+    <li><a href="https://www.cjcinema.org" target="_blank" rel="noopener">Collectif Jeune Cinéma</a><span class="where">Paris</span><p>Cooperativa de distribuição de cinema experimental, que organiza também o Festival des Cinémas Différents et Expérimentaux de Paris.</p></li>
+    <li><a href="https://www.sixpackfilm.com" target="_blank" rel="noopener">sixpackfilm</a><span class="where">Viena</span><p>Distribuição de cinema e vídeo de artistas austríacos, uma das cenas experimentais mais vivas da Europa.</p></li>
+  </ul>
+
+  <h3>Cinematecas e salas</h3>
+  <ul class="guide">
+    <li><a href="https://www.cinemateca.pt" target="_blank" rel="noopener">Cinemateca Portuguesa</a><span class="where">Lisboa</span><p>Programação diária com ciclos de história do cinema, onde as vanguardas e o cinema experimental aparecem com regularidade.</p></li>
+    <li><a href="https://www.batalhacentrodecinema.pt" target="_blank" rel="noopener">Batalha Centro de Cinema</a><span class="where">Porto</span><p>Cinema municipal com programação de autor, ciclos temáticos e sessões dedicadas a cinema experimental.</p></li>
+    <li><a href="https://anthologyfilmarchives.org" target="_blank" rel="noopener">Anthology Film Archives</a><span class="where">Nova Iorque</span><p>Fundada em 1970 por Jonas Mekas e outros, é a casa do cinema de vanguarda americano.</p></li>
+    <li><a href="https://www.filmmuseum.at" target="_blank" rel="noopener">Österreichisches Filmmuseum</a><span class="where">Viena</span><p>Cinemateca com um programa permanente de cinema e uma forte ligação às vanguardas.</p></li>
+    <li><a href="https://www.cinematheque.fr" target="_blank" rel="noopener">Cinémathèque française</a><span class="where">Paris</span><p>Uma das cinematecas mais antigas do mundo, com retrospetivas e coleções que incluem as vanguardas francesas dos anos 1920.</p></li>
+  </ul>
+
+  <h3>Na internet</h3>
+  <ul class="guide">
+    <li><a href="https://archive.org/details/movies" target="_blank" rel="noopener">Internet Archive</a><span class="where">gratuito</span><p>Biblioteca digital sem fins lucrativos, de onde vêm os filmes deste canal. Atenção: nem tudo o que lá está é de domínio público em Portugal.</p></li>
+    <li><a href="https://www.europeanfilmgateway.eu" target="_blank" rel="noopener">European Film Gateway</a><span class="where">gratuito</span><p>Portal que reúne coleções digitalizadas de dezenas de cinematecas e arquivos europeus.</p></li>
+    <li><a href="https://www.lecinemaclub.com" target="_blank" rel="noopener">Le Cinéma Club</a><span class="where">gratuito</span><p>Um filme por semana, escolhido a dedo e disponível durante sete dias. Passa muitas vezes curtas e filmes de artista.</p></li>
+    <li><a href="https://mubi.com" target="_blank" rel="noopener">MUBI</a><span class="where">por assinatura</span><p>Plataforma de cinema de autor com seleção rotativa, onde de vez em quando aparecem ciclos de cinema experimental.</p></li>
+  </ul>
+
+  <p class="foot">Ligações verificadas a 17-11-2026. A lista vai crescer à medida que o canal crescer.</p>
 </section>
 
 <script>
@@ -515,16 +577,16 @@ function fillFilmCards(){
 let view = null;
 function route(){
   const h = (location.hash||'#canal').slice(1);
-  const v = h.startsWith('percurso') ? 'percurso' : 'canal';
+  const v = h.startsWith('percurso') ? 'percurso' : h==='onde-ver' ? 'onde' : 'canal';
   if (v !== view){
     view = v;
     document.querySelectorAll('main,.page').forEach(el => el.hidden = el.id !== 'v-'+v);
     document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.v===v));
-    document.title = 'experimentalcinema.net — ' + {canal:'Canal',percurso:'Percurso'}[v];
+    document.title = 'experimentalcinema.net — ' + {canal:'Canal',percurso:'Percurso',onde:'Onde ver'}[v];
     if (v==='canal'){ current=-1; render(); resize(); }
     else if (vid){ vid.pause(); vid.removeAttribute('src'); vid.load(); vid.remove(); vid=null; }
   }
-  if (v!=='canal'){ fillFilmCards(); const el=document.getElementById(h); if (el && h!==v) el.scrollIntoView(); else scrollTo(0,0); }
+  if (v!=='canal'){ fillFilmCards(); const el=document.getElementById(h); if (el && h.startsWith('percurso-')) el.scrollIntoView(); else scrollTo(0,0); }
 }
 addEventListener('hashchange', route);
 resize(); route(); setInterval(()=>{ if (view==='canal') render(); else fillFilmCards(); }, 1000); requestAnimationFrame(loop);
