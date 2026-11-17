@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>experimentalcinema.net — Canal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0a; --ink:#ece8df; --dim:#8f8a80; --line:#2a2925; --accent:#e8c26a; --red:#d4553a;
+    --serif:'Instrument Serif', Georgia, serif; --mono:'IBM Plex Mono', ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.55}
+  a{color:var(--ink)}
+  body{min-height:100vh}
+  header{display:flex;justify-content:space-between;align-items:baseline;padding:18px 28px;border-bottom:1px solid var(--line);gap:16px;flex-wrap:wrap}
+  .logo{font-family:var(--serif);font-size:26px;letter-spacing:.01em}
+  .logo i{color:var(--accent)}
+  nav{display:flex;gap:22px;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+  nav span{color:var(--dim)}
+  nav span.on{color:var(--ink);border-bottom:1px solid var(--accent)}
+  main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0;min-height:calc(100vh - 64px)}
+  @media (max-width:900px){main{grid-template-columns:1fr}}
+  .stage{padding:24px 28px;display:flex;flex-direction:column;gap:16px}
+  .channels{display:flex;gap:8px;flex-wrap:wrap}
+  .ch{font-family:var(--mono);font-size:12px;background:none;border:1px solid var(--line);color:var(--dim);padding:6px 12px;border-radius:999px;cursor:pointer}
+  .ch.on{border-color:var(--accent);color:var(--ink)}
+  .ch[disabled]{cursor:default;opacity:.55}
+  .screen{position:relative;width:100%;aspect-ratio:4/3;max-height:68vh;background:#000;overflow:hidden;border:1px solid var(--line)}
+  .screen canvas,.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  .live,.caption,.sim{pointer-events:none}
+  .grain{position:absolute;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:screen}
+  .live{position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.55);padding:5px 10px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--red);animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{opacity:.25}}
+  .sim{position:absolute;bottom:12px;right:14px;font-size:10.5px;color:#bbb;background:rgba(0,0,0,.6);padding:4px 8px;max-width:70%;text-align:right}
+  .caption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));opacity:0;transition:opacity .6s}
+  .screen:hover .caption,.screen.show-cap .caption{opacity:1}
+  .caption .t{font-family:var(--serif);font-size:24px}
+  .caption .m{color:#bbb;font-size:12px}
+  .bar{height:2px;background:var(--line);position:relative}
+  .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent)}
+  .controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+  .btn{font-family:var(--mono);font-size:12px;background:none;border:1px solid var(--line);color:var(--ink);padding:7px 14px;cursor:pointer}
+  .btn:hover{border-color:var(--accent)}
+  .now h2{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.05}
+  .now .who{color:var(--dim);margin-top:4px}
+  aside{border-left:1px solid var(--line);padding:24px 24px 40px;display:flex;flex-direction:column;gap:26px}
+  @media (max-width:900px){aside{border-left:0;border-top:1px solid var(--line)}}
+  .label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+  .ficha p{margin-bottom:10px}
+  .ficha ul{list-style:none;display:flex;flex-direction:column;gap:6px;margin:6px 0 12px}
+  .ficha li::before{content:"→ ";color:var(--accent)}
+  .ficha .links{display:flex;flex-direction:column;gap:6px;font-size:12px}
+  .ficha .soon{color:var(--dim)}
+  .queue{list-style:none;display:flex;flex-direction:column}
+  .queue li{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:12.5px}
+  .queue li .h{color:var(--dim)}
+  .queue li.cur{color:var(--accent)}
+  .queue li .tt{font-family:var(--serif);font-size:17px;line-height:1.15}
+  .queue li .dd{color:var(--dim);font-size:11.5px}
+  .note{font-size:11.5px;color:var(--dim);border:1px dashed var(--line);padding:10px 12px}
+  /* modo quarto */
+  body.quarto header, body.quarto aside, body.quarto .channels, body.quarto .now, body.quarto .controls .info{display:none}
+  body.quarto main{grid-template-columns:1fr}
+  body.quarto .stage{padding:0;height:100vh;justify-content:center;background:#000}
+  body.quarto .screen{max-height:none;height:calc(100vh - 50px);aspect-ratio:auto;border:0}
+  body.quarto .controls{padding:10px 18px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">experimental<i>cinema</i>.net</div>
+  <nav>
+    <span class="on">Canal</span>
+    <span title="Em construção">Percurso</span>
+    <span title="Em construção">Conceitos</span>
+    <span title="Em construção">Onde ver</span>
+  </nav>
+</header>
+
+<main>
+  <section class="stage">
+    <div class="channels" id="channels"></div>
+
+    <div class="screen" id="screen">
+      <canvas id="cv"></canvas>
+      <canvas class="grain" id="grain"></canvas>
+      <div class="live"><span class="dot"></span>Em emissão</div>
+      <div class="caption"><div class="t" id="capT"></div><div class="m" id="capM"></div></div>
+      <div class="sim" id="sim">Protótipo: esta imagem é uma simulação. No site, aqui passa o próprio filme, a partir do Internet Archive.</div>
+    </div>
+    <div class="bar"><i id="prog"></i></div>
+
+    <div class="controls">
+      <span class="info" id="clock"></span>
+      <div style="display:flex;gap:8px">
+        <button class="btn" id="quarto">Modo quarto</button>
+      </div>
+    </div>
+
+    <div class="now">
+      <div class="label">Agora</div>
+      <h2 id="nowT"></h2>
+      <div class="who" id="nowW"></div>
+    </div>
+  </section>
+
+  <aside>
+    <div class="ficha">
+      <div class="label">O que estás a ver</div>
+      <div id="ficha"></div>
+    </div>
+    <div>
+      <div class="label">Grelha de hoje</div>
+      <ul class="queue" id="queue"></ul>
+    </div>
+    <div class="note">
+      A emissão é a mesma para toda a gente, como na televisão: quem entra agora apanha o filme a meio. Os filmes são mudos; no site, cada um passa com a versão musical disponível ou em silêncio.
+    </div>
+  </aside>
+</main>
+
+<script>
+/* ===== Programação ===== */
+const IA = id => 'https://archive.org/details/' + id;
+const IAsearch = q => 'https://archive.org/search?query=' + encodeURIComponent(q);
+
+const CHANNELS = [
+  { id:'vanguardas', name:'Vanguardas', active:true },
+  { id:'luz', name:'Luz e ritmo', active:false },
+  { id:'arquivo', name:'Arquivo reinventado', active:false },
+  { id:'hoje', name:'Hoje', active:false }
+];
+
+const FILMS = [
+  { t:'Fantasmagorie', a:'Émile Cohl', y:1908, min:2, style:'cohl',
+    ia:'fantasmagorie_1908', link:IA('fantasmagorie_1908'),
+    txt:'Um caricaturista de 51 anos desenha cerca de setecentas figuras a traço e filma-as uma a uma. O resultado é considerado o primeiro desenho animado da história: um boneco que se transforma sem parar, sem enredo, só pela lógica do traço.',
+    obs:['As linhas brancas sobre fundo negro, como giz num quadro','Cada forma nasce da anterior: é a metamorfose que conduz o filme','As mãos do autor, que aparecem no início e no fim'],
+    cap:'Antes das vanguardas' },
+  { t:'Lichtspiel Opus III', a:'Walther Ruttmann', y:1924, min:3, style:'ruttmann',
+    ia:'1924WalterRuttmannLichtspielOpusIII1924', link:IA('1924WalterRuttmannLichtspielOpusIII1924'),
+    txt:'Um pintor quer pintar com o tempo. Ruttmann foi o primeiro a mostrar ao público um filme abstrato, em Berlim, em 1921. Neste terceiro Opus as formas ficam mais geométricas e simétricas, e o ritmo mais marcado.',
+    obs:['Não há objetos nem pessoas: só formas e ritmo','As formas comportam-se como instrumentos de uma orquestra','A repetição de motivos, como numa partitura'],
+    cap:'O cinema absoluto' },
+  { t:'Symphonie Diagonale', a:'Viking Eggeling', y:1924, min:7, style:'eggeling',
+    ia:'symphonie_diagonalenicolaskrizan', link:IA('symphonie_diagonalenicolaskrizan'),
+    txt:'Eggeling passou anos a desenhar rolos de figuras em sequência antes de os conseguir filmar. Com Erna Niemeyer, animou recortes de papel e folha de estanho fotograma a fotograma. Morreu duas semanas depois da primeira exibição pública, em 1925.',
+    obs:['Uma figura que cresce por acrescento de linhas e depois se desfaz','O eixo diagonal que dá o nome ao filme','A ideia de “música para os olhos”: tema, variação, silêncio'],
+    cap:'O cinema absoluto' },
+  { t:'La Coquille et le Clergyman', a:'Germaine Dulac, argumento de Antonin Artaud', y:1928, min:30, style:'coquille',
+    ia:'la-coquille-et-le-clergyman-1928-germaine-dulac', link:IA('la-coquille-et-le-clergyman-1928-germaine-dulac'),
+    txt:'Um padre consumido pelo desejo persegue uma mulher através de corredores, portas e sonhos. É muitas vezes apontado como o primeiro filme surrealista, um ano antes de Un chien andalou.',
+    obs:['As sobreposições de imagens que fundem lugares e corpos','Portas que se abrem para outras portas: a lógica do sonho','Não procures uma história: o filme encadeia estados mentais'],
+    cap:'Surrealismo' },
+  { t:'O Homem da Câmara de Filmar', a:'Dziga Vertov', y:1929, min:68, style:'vertov',
+    ia:'man-with-a-movie-camera-1929-by-dziga-vertov', link:IA('man-with-a-movie-camera-1929-by-dziga-vertov'),
+    txt:'Um dia numa cidade soviética, sem intertítulos, sem argumento, sem atores. Vertov e a montadora Yelizaveta Svilova mostram a cidade e também o próprio ato de a filmar e montar. Quase todos os truques do cinema estão aqui.',
+    obs:['O operador de câmara dentro do filme, e a montadora a cortar a película','Câmara lenta, aceleração, ecrã dividido, sobreposição','O ritmo da montagem, que acelera até ao delírio no final'],
+    cap:'O olho-câmara' }
+];
+
+/* Emissão linear: posição calculada a partir de uma data fixa, igual para todos */
+const EPOCH = Date.UTC(2026,0,1,0,0,0);
+const TOTAL = FILMS.reduce((s,f)=>s+f.min*60,0);
+function nowSlot(){
+  const t = ((Date.now()-EPOCH)/1000) % TOTAL;
+  let acc = 0;
+  for (let i=0;i<FILMS.length;i++){
+    const d = FILMS[i].min*60;
+    if (t < acc+d) return { i, elapsed:t-acc, dur:d, startedAt: Date.now()-(t-acc)*1000 };
+    acc += d;
+  }
+  return { i:0, elapsed:0, dur:FILMS[0].min*60, startedAt:Date.now() };
+}
+
+/* ===== Interface ===== */
+const $ = id => document.getElementById(id);
+$('channels').innerHTML = CHANNELS.map(c =>
+  `<button class="ch ${c.active?'on':''}" ${c.active?'':'disabled title="Em breve"'}>${c.name}${c.active?'':' · em breve'}</button>`).join('');
+
+const fmt = d => d.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'});
+const mmss = s => { s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+
+let current = -1;
+function render(){
+  const s = nowSlot();
+  const f = FILMS[s.i];
+  if (s.i !== current){
+    current = s.i;
+    $('nowT').textContent = f.t;
+    $('nowW').textContent = `${f.a} · ${f.y} · ${f.min} min`;
+    $('capT').textContent = f.t;
+    $('capM').textContent = `${f.a}, ${f.y}`;
+    $('ficha').innerHTML = `
+      <p>${f.txt}</p>
+      <div class="label" style="margin-top:14px">Repara em</div>
+      <ul>${f.obs.map(o=>`<li>${o}</li>`).join('')}</ul>
+      <div class="links">
+        <span class="soon">Capítulo do percurso: “${f.cap}” · em construção</span>
+        <a href="${f.link}" target="_blank" rel="noopener">Ver no Internet Archive ↗</a>
+      </div>`;
+    setScene(f);
+    $('screen').classList.add('show-cap');
+    setTimeout(()=>$('screen').classList.remove('show-cap'), 6000);
+    // grelha: próximos filmes a partir do atual
+    let t = s.startedAt, html = '';
+    for (let k=0;k<FILMS.length;k++){
+      const j = (s.i+k) % FILMS.length, g = FILMS[j];
+      html += `<li class="${k===0?'cur':''}"><span class="h">${k===0?'agora':fmt(new Date(t))}</span>
+        <span><div class="tt">${g.t}</div><div class="dd">${g.a.split(',')[0]} · ${g.y}</div></span></li>`;
+      t += g.min*60000;
+    }
+    $('queue').innerHTML = html;
+  }
+  $('prog').style.width = (s.elapsed/s.dur*100).toFixed(2)+'%';
+  $('clock').textContent = `${mmss(s.elapsed)} / ${mmss(s.dur)} · ciclo de ${Math.round(TOTAL/60)} min em repetição`;
+}
+
+/* Modo real: no domínio do projeto, passa o próprio filme (embed do Internet Archive) */
+const REAL = /experimentalcinema\.net$/.test(location.hostname);
+function setScene(f){
+  const scr = $('screen');
+  const old = scr.querySelector('iframe'); if (old) old.remove();
+  const useFilm = REAL && !!f.ia;
+  cv.style.display = useFilm ? 'none' : '';
+  gr.style.display = useFilm ? 'none' : '';
+  if (useFilm){
+    const fr = document.createElement('iframe');
+    fr.src = 'https://archive.org/embed/' + f.ia + '?autoplay=1&start=' + Math.floor(nowSlot().elapsed);
+    fr.allow = 'autoplay; fullscreen';
+    scr.prepend(fr);
+    $('sim').style.display = 'none';
+  }
+  scene = f.style; sceneT0 = performance.now(); seed = Math.random()*1000;
+}
+
+$('quarto').onclick = () => {
+  const on = document.body.classList.toggle('quarto');
+  $('quarto').textContent = on ? 'Sair do modo quarto' : 'Modo quarto';
+  try { on ? document.documentElement.requestFullscreen?.() : document.exitFullscreen?.(); } catch(e){}
+  resize();
+};
+document.addEventListener('fullscreenchange', ()=>{
+  if (!document.fullscreenElement && document.body.classList.contains('quarto')){
+    document.body.classList.remove('quarto'); $('quarto').textContent='Modo quarto'; resize();
+  }
+});
+
+/* ===== Simulação visual (abstrações genéricas, uma por filme) ===== */
+const cv = $('cv'), cx = cv.getContext('2d');
+const gr = $('grain'), gx = gr.getContext('2d');
+let W=0,H=0, scene='cohl', sceneT0=0, seed=1;
+function resize(){
+  const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio||1);
+  W = cv.width = Math.max(1,r.width*dpr); H = cv.height = Math.max(1,r.height*dpr);
+  gr.width = Math.ceil(r.width/2); gr.height = Math.ceil(r.height/2);
+}
+addEventListener('resize', resize);
+const rnd = (a)=>{ const x = Math.sin(a*12.9898+seed)*43758.5453; return x-Math.floor(x); };
+
+const scenes = {
+  cohl(t){ // traço branco que se metamorfoseia
+    cx.fillStyle='rgba(0,0,0,.18)'; cx.fillRect(0,0,W,H);
+    cx.strokeStyle='#f2f2f2'; cx.lineWidth=Math.max(2,W/400); cx.lineCap='round';
+    cx.beginPath();
+    const n=7, R=Math.min(W,H)*.22;
+    for(let k=0;k<=120;k++){
+      const a=k/120*Math.PI*2;
+      let r=R;
+      for(let j=1;j<=n;j++) r+= Math.sin(a*j + t*(.3+rnd(j)*.8) + rnd(j+9)*6)*R*.18/j*(1+Math.sin(t*.4+j));
+      const x=W/2+Math.cos(a)*r*1.1, y=H/2+Math.sin(a)*r;
+      k?cx.lineTo(x,y):cx.moveTo(x,y);
+    }
+    cx.stroke();
+  },
+  ruttmann(t){ // manchas de cor que pulsam e varrem
+    cx.fillStyle='rgba(8,4,2,.12)'; cx.fillRect(0,0,W,H);
+    const cols=['#e0782f','#c43d2b','#e8c26a','#3b6fa8','#7a3d8f'];
+    for(let i=0;i<6;i++){
+      const p=(t*.12+rnd(i))%1;
+      const x=W*(-.2+p*1.4), y=H*(.25+.5*rnd(i+3))+Math.sin(t*.9+i)*H*.08;
+      const r=Math.min(W,H)*(.08+.1*Math.abs(Math.sin(t*.7+i)));
+      const g=cx.createRadialGradient(x,y,0,x,y,r);
+      g.addColorStop(0,cols[i%cols.length]); g.addColorStop(1,'transparent');
+      cx.fillStyle=g; cx.beginPath(); cx.arc(x,y,r,0,7); cx.fill();
+    }
+  },
+  eggeling(t){ // figura diagonal que cresce por acrescento e se desfaz
+    cx.fillStyle='#000'; cx.fillRect(0,0,W,H);
+    cx.save(); cx.translate(W/2,H/2); cx.rotate(-Math.PI/4);
+    const phase=(t%12)/12, grow=phase<.6?phase/.6:1-(phase-.6)/.4;
+    const n=Math.floor(grow*22), s=Math.min(W,H)*.03;
+    cx.strokeStyle='#eee'; cx.lineWidth=Math.max(2,W/300);
+    for(let i=0;i<n;i++){
+      const x=(rnd(i)-.5)*s*14, y=(i-11)*s*.7, l=s*(2+rnd(i+5)*6);
+      cx.beginPath();
+      if(i%3===0){ cx.arc(x,y,l*.5,0,Math.PI*rnd(i+2)+.5); }
+      else { cx.moveTo(x,y); cx.lineTo(x+(i%2?l:0),y+(i%2?0:l)); }
+      cx.stroke();
+    }
+    cx.restore();
+  },
+  disque(t){ // anéis de luz em rotação, reflexos
+    cx.fillStyle='rgba(0,0,0,.25)'; cx.fillRect(0,0,W,H);
+    const R=Math.min(W,H)*.38;
+    for(let i=0;i<14;i++){
+      const r=R*(i+1)/14, a=t*(.5+i*.05);
+      cx.strokeStyle=`rgba(230,230,225,${.15+.35*Math.abs(Math.sin(t*.8+i))})`;
+      cx.lineWidth=Math.max(1,W/700);
+      cx.beginPath(); cx.arc(W/2,H/2,r,a,a+Math.PI*(.4+.5*rnd(i))); cx.stroke();
+    }
+    for(let k=0;k<40;k++){ // chuva
+      const x=rnd(k)*W, y=((t*120*(1+rnd(k+4))+rnd(k+8)*H)%H);
+      cx.fillStyle='rgba(200,200,200,.25)'; cx.fillRect(x,y,1.5,H*.03);
+    }
+  },
+  themes(t){ // arabescos que oscilam entre gesto e máquina
+    cx.fillStyle='rgba(0,0,0,.2)'; cx.fillRect(0,0,W,H);
+    const mech=(Math.sin(t*.35)+1)/2;
+    cx.strokeStyle='#e9e4d8'; cx.lineWidth=Math.max(2,W/350);
+    for(let j=0;j<3;j++){
+      cx.beginPath();
+      for(let x=0;x<=W;x+=W/200){
+        const u=x/W*Math.PI*4+t+j*2;
+        const soft=Math.sin(u)*Math.cos(u*.5+t*.3), hard=Math.sign(Math.sin(u))*.8;
+        const y=H/2+(j-1)*H*.18+(soft*(1-mech)+hard*mech)*H*.12;
+        x?cx.lineTo(x,y):cx.moveTo(x,y);
+      }
+      cx.stroke();
+    }
+  },
+  coquille(t){ // portas e sobreposições
+    cx.fillStyle='rgba(0,0,0,.08)'; cx.fillRect(0,0,W,H);
+    for(let i=0;i<4;i++){
+      const p=((t*.08+i/4)%1), sc=.2+p*1.6;
+      const w=W*.22*sc, h=H*.55*sc;
+      cx.strokeStyle=`rgba(210,205,195,${(1-p)*.6})`; cx.lineWidth=Math.max(1.5,W/500);
+      cx.strokeRect(W/2-w/2,H/2-h/2,w,h);
+    }
+    const g=cx.createRadialGradient(W*.5+Math.sin(t*.3)*W*.2,H*.45,0,W*.5,H*.45,W*.4);
+    g.addColorStop(0,'rgba(180,170,150,.06)'); g.addColorStop(1,'transparent');
+    cx.fillStyle=g; cx.fillRect(0,0,W,H);
+  },
+  vertov(t){ // montagem rápida, ecrã dividido
+    const cut=Math.floor(t*2.2), split=[1,2,3,1,4][cut%5];
+    cx.fillStyle='#000'; cx.fillRect(0,0,W,H);
+    const cw=W/split, ch=H/(split>2?2:1);
+    for(let i=0;i<split;i++) for(let j=0;j<(split>2?2:1);j++){
+      const k=cut*7+i*3+j, x0=i*cw, y0=j*ch;
+      cx.save(); cx.beginPath(); cx.rect(x0+2,y0+2,cw-4,ch-4); cx.clip();
+      const v=40+rnd(k)*160; cx.fillStyle=`rgb(${v},${v},${v*.95})`; cx.fillRect(x0,y0,cw,ch);
+      cx.strokeStyle='#111'; cx.lineWidth=Math.max(3,W/120);
+      const kind=k%3, sp=(t*(1+rnd(k+1)*3))%1;
+      if(kind===0){ for(let r=0;r<5;r++){ cx.beginPath(); cx.arc(x0+cw/2,y0+ch/2,(r+sp)*Math.min(cw,ch)/10,0,7); cx.stroke(); } }
+      else if(kind===1){ for(let r=-4;r<8;r++){ cx.beginPath(); const xx=x0+(r+sp)*cw/6; cx.moveTo(xx,y0); cx.lineTo(xx+cw*.4,y0+ch); cx.stroke(); } }
+      else { cx.beginPath(); cx.ellipse(x0+cw/2,y0+ch/2,cw*.3,ch*.18,0,0,7); cx.stroke(); cx.beginPath(); cx.arc(x0+cw/2,y0+ch/2,ch*.1*(.6+.4*Math.sin(t*6)),0,7); cx.fillStyle='#111'; cx.fill(); }
+      cx.restore();
+    }
+  }
+};
+
+function grain(){
+  const w=gr.width,h=gr.height; if(!w||!h) return;
+  const id=gx.createImageData(w,h), d=id.data;
+  for(let i=0;i<d.length;i+=4){ const v=Math.random()*255; d[i]=d[i+1]=d[i+2]=v; d[i+3]=255; }
+  gx.putImageData(id,0,0);
+}
+
+let last=0;
+function loop(now){
+  const t=(now-sceneT0)/1000;
+  (scenes[scene]||scenes.cohl)(t);
+  if(now-last>80){ grain(); last=now; }
+  requestAnimationFrame(loop);
+}
+
+resize(); render(); setInterval(render, 1000); requestAnimationFrame(loop);
+</script>
+</body>
+</html>
