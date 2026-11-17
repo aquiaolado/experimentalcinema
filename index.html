@@ -40,6 +40,8 @@
   .screen:hover .caption,.screen.show-cap .caption{opacity:1}
   .caption .t{font-family:var(--serif);font-size:24px}
   .caption .m{color:#bbb;font-size:12px}
+  .screen video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000;object-fit:contain}
+  .playbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.7);font-size:14px;padding:12px 20px}
   .bar{height:2px;background:var(--line);position:relative}
   .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent)}
   .controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
@@ -90,6 +92,7 @@
       <canvas class="grain" id="grain"></canvas>
       <div class="live"><span class="dot"></span>Em emissão</div>
       <div class="caption"><div class="t" id="capT"></div><div class="m" id="capM"></div></div>
+      <button class="btn playbtn" id="play" style="display:none">▶ Entrar na emissão</button>
       <div class="sim" id="sim">Protótipo: esta imagem é uma simulação. No site, aqui passa o próprio filme, a partir do Internet Archive.</div>
     </div>
     <div class="bar"><i id="prog"></i></div>
@@ -118,8 +121,8 @@
       <ul class="queue" id="queue"></ul>
     </div>
     <div class="note">
-      A emissão é a mesma para toda a gente, como na televisão: quem entra agora apanha o filme a meio. Os filmes são mudos; no site, cada um passa com a versão musical disponível ou em silêncio.
-      <div style="margin-top:8px;opacity:.6">v. 17-11-2026 · 2</div>
+      A emissão é a mesma para toda a gente, como na televisão: quem entra agora apanha o filme a meio. Os filmes são mudos e passam em silêncio: as músicas acrescentadas às cópias que circulam são recentes e podem ter direitos de autor.
+      <div style="margin-top:8px;opacity:.6">v. 17-11-2026 · 3</div>
     </div>
   </aside>
 </main>
@@ -137,28 +140,28 @@ const CHANNELS = [
 ];
 
 const FILMS = [
-  { t:'Fantasmagorie', a:'Émile Cohl', y:1908, min:2, style:'cohl',
-    ia:'fantasmagorie_1908', link:IA('fantasmagorie_1908'),
+  { t:'Fantasmagorie', a:'Émile Cohl', y:1908, sec:105, style:'cohl',
+    ia:'fantasmagorie_1908', file:'Fantasmagorie_(1908).mp4', link:IA('fantasmagorie_1908'),
     txt:'Um caricaturista de 51 anos desenha cerca de setecentas figuras a traço e filma-as uma a uma. O resultado é considerado o primeiro desenho animado da história: um boneco que se transforma sem parar, sem enredo, só pela lógica do traço.',
     obs:['As linhas brancas sobre fundo negro, como giz num quadro','Cada forma nasce da anterior: é a metamorfose que conduz o filme','As mãos do autor, que aparecem no início e no fim'],
     cap:'Antes das vanguardas' },
-  { t:'Lichtspiel Opus III', a:'Walther Ruttmann', y:1924, min:3, style:'ruttmann',
-    ia:'1924WalterRuttmannLichtspielOpusIII1924', link:IA('1924WalterRuttmannLichtspielOpusIII1924'),
+  { t:'Lichtspiel Opus III', a:'Walther Ruttmann', y:1924, sec:233, style:'ruttmann',
+    ia:'1924WalterRuttmannLichtspielOpusIII1924', file:'1924_Walter Ruttmann - Lichtspiel_ Opus III (1924).mp4', link:IA('1924WalterRuttmannLichtspielOpusIII1924'),
     txt:'Um pintor quer pintar com o tempo. Ruttmann foi o primeiro a mostrar ao público um filme abstrato, em Berlim, em 1921. Neste terceiro Opus as formas ficam mais geométricas e simétricas, e o ritmo mais marcado.',
     obs:['Não há objetos nem pessoas: só formas e ritmo','As formas comportam-se como instrumentos de uma orquestra','A repetição de motivos, como numa partitura'],
     cap:'O cinema absoluto' },
-  { t:'Symphonie Diagonale', a:'Viking Eggeling', y:1924, min:7, style:'eggeling',
-    ia:'symphonie_diagonalenicolaskrizan', link:IA('symphonie_diagonalenicolaskrizan'),
+  { t:'Symphonie Diagonale', a:'Viking Eggeling', y:1924, sec:449, style:'eggeling',
+    ia:'SymphonieDiagonale', file:'Symphonie diagonale.mp4', link:IA('SymphonieDiagonale'),
     txt:'Eggeling passou anos a desenhar rolos de figuras em sequência antes de os conseguir filmar. Com Erna Niemeyer, animou recortes de papel e folha de estanho fotograma a fotograma. Morreu duas semanas depois da primeira exibição pública, em 1925.',
     obs:['Uma figura que cresce por acrescento de linhas e depois se desfaz','O eixo diagonal que dá o nome ao filme','A ideia de “música para os olhos”: tema, variação, silêncio'],
     cap:'O cinema absoluto' },
-  { t:'La Coquille et le Clergyman', a:'Germaine Dulac, argumento de Antonin Artaud', y:1928, min:30, style:'coquille',
-    ia:'la-coquille-et-le-clergyman-1928-germaine-dulac', link:IA('la-coquille-et-le-clergyman-1928-germaine-dulac'),
+  { t:'La Coquille et le Clergyman', a:'Germaine Dulac, argumento de Antonin Artaud', y:1928, sec:1893, style:'coquille',
+    ia:'la-coquille-et-le-clergyman-1928-germaine-dulac', file:'La coquille et le clergyman - 1928 - Germaine Dulac.mp4', link:IA('la-coquille-et-le-clergyman-1928-germaine-dulac'),
     txt:'Um padre consumido pelo desejo persegue uma mulher através de corredores, portas e sonhos. É muitas vezes apontado como o primeiro filme surrealista, um ano antes de Un chien andalou.',
     obs:['As sobreposições de imagens que fundem lugares e corpos','Portas que se abrem para outras portas: a lógica do sonho','Não procures uma história: o filme encadeia estados mentais'],
     cap:'Surrealismo' },
-  { t:'O Homem da Câmara de Filmar', a:'Dziga Vertov', y:1929, min:68, style:'vertov',
-    ia:'man-with-a-movie-camera-1929-by-dziga-vertov', link:IA('man-with-a-movie-camera-1929-by-dziga-vertov'),
+  { t:'O Homem da Câmara de Filmar', a:'Dziga Vertov', y:1929, sec:4027, style:'vertov',
+    ia:'man-with-a-movie-camera-1929-by-dziga-vertov', file:'Man.With.A.Movie.Camera.1929.1080p.BluRay.x264.AAC-[YTS.MX].mp4', link:IA('man-with-a-movie-camera-1929-by-dziga-vertov'),
     txt:'Um dia numa cidade soviética, sem intertítulos, sem argumento, sem atores. Vertov e a montadora Yelizaveta Svilova mostram a cidade e também o próprio ato de a filmar e montar. Quase todos os truques do cinema estão aqui.',
     obs:['O operador de câmara dentro do filme, e a montadora a cortar a película','Câmara lenta, aceleração, ecrã dividido, sobreposição','O ritmo da montagem, que acelera até ao delírio no final'],
     cap:'O olho-câmara' }
@@ -166,16 +169,17 @@ const FILMS = [
 
 /* Emissão linear: posição calculada a partir de uma data fixa, igual para todos */
 const EPOCH = Date.UTC(2026,0,1,0,0,0);
-const TOTAL = FILMS.reduce((s,f)=>s+f.min*60,0);
+/* durações exatas (segundos) dos ficheiros do Internet Archive, confirmadas na API de metadados em 17-11-2026 */
+const TOTAL = FILMS.reduce((s,f)=>s+f.sec,0);
 function nowSlot(){
   const t = ((Date.now()-EPOCH)/1000) % TOTAL;
   let acc = 0;
   for (let i=0;i<FILMS.length;i++){
-    const d = FILMS[i].min*60;
+    const d = FILMS[i].sec;
     if (t < acc+d) return { i, elapsed:t-acc, dur:d, startedAt: Date.now()-(t-acc)*1000 };
     acc += d;
   }
-  return { i:0, elapsed:0, dur:FILMS[0].min*60, startedAt:Date.now() };
+  return { i:0, elapsed:0, dur:FILMS[0].sec, startedAt:Date.now() };
 }
 
 /* ===== Interface ===== */
@@ -193,7 +197,7 @@ function render(){
   if (s.i !== current){
     current = s.i;
     $('nowT').textContent = f.t;
-    $('nowW').textContent = `${f.a} · ${f.y} · ${f.min} min`;
+    $('nowW').textContent = `${f.a} · ${f.y} · ${mmss(f.sec)}`;
     $('capT').textContent = f.t;
     $('capM').textContent = `${f.a}, ${f.y}`;
     $('ficha').innerHTML = `
@@ -212,31 +216,52 @@ function render(){
     for (let k=0;k<FILMS.length;k++){
       const j = (s.i+k) % FILMS.length, g = FILMS[j];
       html += `<li class="${k===0?'cur':''}"><span class="h">${k===0?'agora':fmt(new Date(t))}</span>
-        <span><div class="tt">${g.t}</div><div class="dd">${g.a.split(',')[0]} · ${g.y}</div></span></li>`;
-      t += g.min*60000;
+        <span><div class="tt">${g.t}</div><div class="dd">${g.a.split(',')[0]} · ${g.y} · ${mmss(g.sec)}</div></span></li>`;
+      t += g.sec*1000;
     }
     $('queue').innerHTML = html;
   }
+  syncVideo();
   $('prog').style.width = (s.elapsed/s.dur*100).toFixed(2)+'%';
-  $('clock').textContent = `${mmss(s.elapsed)} / ${mmss(s.dur)} · ciclo de ${Math.round(TOTAL/60)} min em repetição`;
+  $('clock').textContent = `${mmss(s.elapsed)} / ${mmss(s.dur)} · ciclo de ${Math.floor(TOTAL/3600)}h${String(Math.round(TOTAL%3600/60)).padStart(2,'0')} em repetição`;
 }
 
-/* Modo real: no domínio do projeto, passa o próprio filme (embed do Internet Archive) */
-const REAL = /experimentalcinema\.net$/.test(location.hostname);
+/* Modo real: no domínio do projeto, passa o próprio filme, lido diretamente do Internet Archive.
+   Usamos o ficheiro de vídeo (e não o leitor embed) para controlar o ponto exato da emissão:
+   o vídeo arranca no segundo calculado e é ressincronizado se se afastar mais de 3 s.
+   Passa sempre em silêncio: as bandas sonoras destas cópias são posteriores e podem ter direitos. */
+const REAL = /experimentalcinema\.net$/.test(location.hostname) || /[?&]real=1/.test(location.search);
+const IAfile = f => 'https://archive.org/download/' + f.ia + '/' + encodeURIComponent(f.file);
+let vid = null;
 function setScene(f){
   const scr = $('screen');
-  const old = scr.querySelector('iframe'); if (old) old.remove();
-  const useFilm = REAL && !!f.ia;
+  if (vid){ vid.pause(); vid.removeAttribute('src'); vid.load(); vid.remove(); vid = null; }
+  $('play').style.display = 'none';
+  const useFilm = REAL && !!f.file;
   cv.style.display = useFilm ? 'none' : '';
   gr.style.display = useFilm ? 'none' : '';
   if (useFilm){
-    const fr = document.createElement('iframe');
-    fr.src = 'https://archive.org/embed/' + f.ia + '?autoplay=1&start=' + Math.floor(nowSlot().elapsed);
-    fr.allow = 'autoplay; fullscreen';
-    scr.prepend(fr);
+    vid = document.createElement('video');
+    vid.muted = true; vid.playsInline = true; vid.autoplay = true; vid.preload = 'auto';
+    vid.setAttribute('muted',''); vid.setAttribute('playsinline','');
+    const start = Math.floor(nowSlot().elapsed);
+    vid.src = IAfile(f) + '#t=' + start;
+    vid.addEventListener('loadedmetadata', syncVideo);
+    vid.addEventListener('error', ()=>{ // se o ficheiro falhar, volta à simulação
+      if (!vid) return; vid.remove(); vid = null; cv.style.display=''; gr.style.display='';
+      $('sim').textContent = 'Não foi possível carregar o filme do Internet Archive. A mostrar simulação.';
+      $('sim').style.display = '';
+    });
+    scr.prepend(vid);
     $('sim').style.display = 'none';
   }
   scene = f.style; sceneT0 = performance.now(); seed = Math.random()*1000;
+}
+function syncVideo(){
+  if (!vid || vid.readyState < 1) return;
+  const s = nowSlot();
+  if (Math.abs(vid.currentTime - s.elapsed) > 3) { try { vid.currentTime = s.elapsed; } catch(e){} }
+  if (vid.paused) vid.play().then(()=>{ $('play').style.display='none'; }).catch(()=>{ $('play').style.display=''; });
 }
 
 $('quarto').onclick = () => {
@@ -379,6 +404,7 @@ function loop(now){
   requestAnimationFrame(loop);
 }
 
+$('play').onclick = () => { if (vid) { vid.currentTime = nowSlot().elapsed; vid.play().catch(()=>{}); } $('play').style.display='none'; };
 resize(); render(); setInterval(render, 1000); requestAnimationFrame(loop);
 </script>
 </body>
