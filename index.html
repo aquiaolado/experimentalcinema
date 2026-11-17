@@ -20,7 +20,31 @@
   .logo i{color:var(--accent)}
   nav{display:flex;gap:22px;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
   nav span{color:var(--dim)}
-  nav span.on{color:var(--ink);border-bottom:1px solid var(--accent)}
+  nav a{color:var(--dim);text-decoration:none}
+  nav a:hover{color:var(--ink)}
+  nav a.on{color:var(--ink);border-bottom:1px solid var(--accent)}
+  .logo{text-decoration:none;color:var(--ink)}
+  /* páginas de texto */
+  .page{max-width:760px;margin:0 auto;padding:48px 28px 96px}
+  .page[hidden],main[hidden]{display:none}
+  .kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+  .page h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,6vw,60px);line-height:1.02;margin-bottom:22px}
+  .page h1 i{color:var(--dim)}
+  .page h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.5vw,42px);line-height:1.05;margin-bottom:18px}
+  .page h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:400;margin:40px 0 4px}
+  .page p{margin-bottom:14px;max-width:68ch}
+  .page .lede{font-size:15px;color:var(--ink);margin-bottom:26px}
+  .toc{list-style:none;display:flex;flex-direction:column;border-top:1px solid var(--line);margin-bottom:24px}
+  .toc li{border-bottom:1px solid var(--line)}
+  .toc a{display:block;padding:10px 0;font-family:var(--serif);font-size:21px;text-decoration:none}
+  .toc a:hover{color:var(--accent)}
+  .chap{padding-top:56px;margin-top:40px;border-top:1px solid var(--line);scroll-margin-top:10px}
+  blockquote{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.25;border-left:2px solid var(--accent);padding:4px 0 4px 18px;margin:24px 0;max-width:40ch}
+  .film{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline;border:1px solid var(--line);padding:12px 14px;margin-top:10px;font-size:12.5px}
+  .film .tt{font-family:var(--serif);font-size:20px}
+  .film .dd{color:var(--dim)}
+  .film a{grid-row:span 2;align-self:center;font-size:12px}
+  .foot{margin-top:56px;font-size:12px;color:var(--dim);border:1px dashed var(--line);padding:12px 14px}
   main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0;min-height:calc(100vh - 64px)}
   @media (max-width:900px){main{grid-template-columns:1fr}}
   .stage{padding:24px 28px;display:flex;flex-direction:column;gap:16px}
@@ -74,16 +98,16 @@
 </head>
 <body>
 <header>
-  <div class="logo">experimental<i>cinema</i>.net</div>
+  <a class="logo" href="#canal">experimental<i>cinema</i>.net</a>
   <nav>
-    <span class="on">Canal</span>
-    <span title="Em construção">Percurso</span>
+    <a href="#canal" data-v="canal" class="on">Canal</a>
+    <a href="#percurso" data-v="percurso">Percurso</a>
     <span title="Em construção">Conceitos</span>
     <span title="Em construção">Onde ver</span>
   </nav>
 </header>
 
-<main>
+<main id="v-canal">
   <section class="stage">
     <div class="channels" id="channels"></div>
 
@@ -122,10 +146,76 @@
     </div>
     <div class="note">
       A emissão é a mesma para toda a gente, como na televisão: quem entra agora apanha o filme a meio. Os filmes são mudos e passam em silêncio: as músicas acrescentadas às cópias que circulam são recentes e podem ter direitos de autor.
-      <div style="margin-top:8px;opacity:.6">v. 17-11-2026 · 3</div>
+      <div style="margin-top:8px;opacity:.6">v. 17-11-2026 · 4</div>
     </div>
   </aside>
 </main>
+
+<section class="page" id="v-percurso" hidden>
+  <div class="kicker">Percurso · 1908–1929</div>
+  <h1>Vinte anos em que o cinema<br><i>deixou de contar histórias</i></h1>
+  <p class="lede">Cinco capítulos para ver a grelha de outra maneira. Cada um parte de um filme que está em emissão no canal e explica o que estava em jogo quando foi feito: quem o fez, contra o quê, e o que procurar quando o vemos hoje.</p>
+  <ol class="toc">
+    <li><a href="#percurso-antes">1. Antes das vanguardas</a></li>
+    <li><a href="#percurso-absoluto">2. O cinema absoluto</a></li>
+    <li><a href="#percurso-puro">3. Cinema puro</a></li>
+    <li><a href="#percurso-surrealismo">4. Surrealismo</a></li>
+    <li><a href="#percurso-olho">5. O olho-câmara</a></li>
+  </ol>
+
+  <article class="chap" id="percurso-antes">
+    <div class="kicker">Capítulo 1 · Paris, 1895–1910</div>
+    <h2>Antes das vanguardas</h2>
+    <p>Nos primeiros anos, o cinema ainda não sabia o que era. Os irmãos Lumière filmavam a vida tal como ela passava à frente da câmara: operários a sair da fábrica, um comboio a chegar à estação. Georges Méliès, que vinha da magia de palco, descobriu que parar a câmara e voltar a filmar fazia desaparecer pessoas e objetos. Entre o registo e o truque, o cinema era uma atração de feira, não uma arte.</p>
+    <p>Émile Cohl era caricaturista e tinha feito parte dos Incoerentes, um grupo de artistas parisienses dos anos 1880 que troçava da arte séria com desenhos absurdos e trocadilhos visuais. Em 1908, com 51 anos, desenhou cerca de setecentas imagens, cada uma ligeiramente diferente da anterior, e filmou-as uma a uma. Estreado em agosto desse ano, em Paris, <i>Fantasmagorie</i> dura menos de dois minutos e é considerado o primeiro desenho animado.</p>
+    <p>O que importa aqui não é a técnica, é a liberdade. Nada no filme obedece à lógica do mundo real: uma garrafa vira flor, a flor vira elefante, o boneco desfaz-se e volta a montar-se. Cohl percebeu que a imagem animada não tem de imitar nada. Essa ideia, de que o cinema pode inventar as suas próprias regras, é o ponto de partida de tudo o que vem a seguir.</p>
+    <blockquote>O cinema não tem de copiar o mundo. Pode transformá-lo, fotograma a fotograma.</blockquote>
+    <div class="film" data-film="0"></div>
+  </article>
+
+  <article class="chap" id="percurso-absoluto">
+    <div class="kicker">Capítulo 2 · Alemanha, 1919–1925</div>
+    <h2>O cinema absoluto</h2>
+    <p>Depois da Primeira Guerra, alguns pintores alemães e nórdicos chegaram à conclusão de que a tela parada já não lhes bastava. A pintura abstrata tinha libertado a cor e a forma de terem de representar coisas; faltava pô-las em movimento. Chamaram ao resultado “filme absoluto”: um cinema sem atores, sem cenário, sem história, feito só de formas, ritmo e luz.</p>
+    <p>Walther Ruttmann foi o primeiro a mostrá-lo ao público, em Berlim, em 1921, com <i>Lichtspiel Opus I</i>, pintado à mão e acompanhado por música escrita de propósito. Os títulos que deu aos filmes, “Opus” seguido de um número, dizem tudo: ele pensava como um compositor. O sueco Viking Eggeling, por seu lado, passou anos a desenhar rolos de papel com figuras em sequência, à procura de uma espécie de gramática visual. A <i>Symphonie Diagonale</i>, feita com Erna Niemeyer, é o resultado dessa pesquisa.</p>
+    <p>Em maio de 1925, a matinée “Der absolute Film”, em Berlim, juntou estes filmes numa mesma sessão. Eggeling morreu duas semanas depois. Ruttmann viria a deixar a abstração e a filmar cidades. Mas a pergunta que lançaram ficou: se a música pode emocionar sem contar nada, porque não a imagem?</p>
+    <blockquote>Tema, variação, repetição, silêncio: as formas comportam-se como instrumentos.</blockquote>
+    <div class="film" data-film="1"></div>
+    <div class="film" data-film="2"></div>
+  </article>
+
+  <article class="chap" id="percurso-puro">
+    <div class="kicker">Capítulo 3 · França, 1923–1930</div>
+    <h2>Cinema puro</h2>
+    <p>Em França, a mesma pergunta foi feita de outra forma. Os cineastas a que hoje chamamos impressionistas queriam libertar o cinema do teatro e da literatura, que achavam que o tinham colonizado. Para eles, o que só o cinema sabia fazer era mostrar o movimento, a luz, o tempo, e sobretudo o estado interior das personagens.</p>
+    <p>Germaine Dulac foi a grande teórica desta ideia. Defendia um “cinema puro”, uma “sinfonia visual” em que as imagens se encadeiam pelo ritmo e pela sensação, como as notas numa partitura, e não pela necessidade de fazer avançar um enredo. Escreveu, deu conferências, dirigiu cineclubes, e em 1928 e 1929 fez pequenos filmes quase abstratos, como <i>Disque 957</i> e <i>Thèmes et variations</i>, construídos sobre reflexos, rodas e gestos de dança.</p>
+    <p>Nem todo o cinema puro dispensa pessoas ou objetos. A diferença está na maneira de os olhar: um rosto, uma janela, um comboio valem pela forma e pelo movimento, não pelo que significam na história. É com esta bagagem que Dulac pega no argumento de Artaud, e é por isso que <i>La Coquille et le Clergyman</i> se vê melhor como uma sucessão de sensações do que como uma narrativa.</p>
+    <blockquote>Não perguntes “o que acontece a seguir?”. Pergunta “o que estou a sentir agora?”.</blockquote>
+    <div class="film" data-film="3"></div>
+  </article>
+
+  <article class="chap" id="percurso-surrealismo">
+    <div class="kicker">Capítulo 4 · Paris, 1924–1930</div>
+    <h2>Surrealismo</h2>
+    <p>Em 1924, André Breton publicou o primeiro Manifesto do Surrealismo. O objetivo era dar voz ao inconsciente: aos sonhos, ao desejo, às associações livres que a razão costuma censurar. O cinema parecia feito para isso. Numa sala escura, as imagens sucedem-se como num sonho, e a montagem pode juntar o que nunca estaria junto.</p>
+    <p>O poeta e homem de teatro Antonin Artaud escreveu <i>La Coquille et le Clergyman</i> com essa ambição: um filme que agisse diretamente sobre o espectador, sem passar pela explicação. Germaine Dulac realizou-o, e a estreia, em fevereiro de 1928, no Studio des Ursulines, em Paris, acabou em escândalo: um grupo de surrealistas interrompeu a sessão aos insultos. Artaud sentia que Dulac tinha suavizado o seu argumento; os surrealistas viam nela uma estranha ao grupo. Na Grã-Bretanha, o filme foi proibido com uma frase que ficou célebre: era tão obscuro que quase não tinha sentido, e se tivesse, seria sem dúvida condenável.</p>
+    <p>Um ano depois, <i>Un chien andalou</i>, de Luis Buñuel e Salvador Dalí, ficaria com o título de grande filme surrealista. Mas foi o filme de Dulac e Artaud que abriu o caminho, e é ele que hoje se pode ver aqui, já em domínio público.</p>
+    <blockquote>Portas que dão para outras portas: o filme segue a lógica do desejo, não a do relógio.</blockquote>
+    <div class="film" data-film="3"></div>
+  </article>
+
+  <article class="chap" id="percurso-olho">
+    <div class="kicker">Capítulo 5 · União Soviética, 1922–1929</div>
+    <h2>O olho-câmara</h2>
+    <p>Enquanto em Paris se filmava o sonho, Dziga Vertov queria filmar a realidade, mas uma realidade que o olho humano não consegue ver sozinho. No início dos anos 1920, com o grupo dos Kinoks, publicou manifestos contra o cinema de ficção, que considerava uma droga burguesa importada do teatro. Propunha o “Kino-Glaz”, o cinema-olho: a câmara como um olho mecânico, mais rápido e mais livre do que o nosso, capaz de estar em todo o lado e de reorganizar o mundo pela montagem.</p>
+    <p><i>O Homem da Câmara de Filmar</i>, de 1929, é a demonstração prática dessa teoria. Abre com um aviso: é uma experiência de cinema sem intertítulos, sem argumento, sem cenários e sem atores. Filmado em várias cidades soviéticas, mostra um dia de vida urbana, do despertar à noite. Mas mostra também quem filma (o operador Mikhail Kaufman, irmão de Vertov) e quem monta (Yelizaveta Svilova, mulher de Vertov, que vemos a cortar e a colar a película), e o público na sala a ver o próprio filme.</p>
+    <p>É um filme sobre o cinema a pensar-se a si mesmo. Câmara lenta, aceleração, ecrã dividido, sobreposição, imagem parada: quase todos os recursos que o cinema experimental explorou nas décadas seguintes estão aqui. Em 2014, uma votação da revista <i>Sight and Sound</i> elegeu-o o melhor documentário de sempre.</p>
+    <blockquote>A câmara não regista o mundo. Reinventa-o, e mostra-nos como o faz.</blockquote>
+    <div class="film" data-film="4"></div>
+  </article>
+
+  <p class="foot">Todos os filmes do percurso estão em domínio público na União Europeia: passaram mais de 70 anos sobre a morte dos seus autores. Os outros títulos referidos no texto são mencionados como contexto e não passam no canal.</p>
+</section>
 
 <script>
 /* ===== Programação ===== */
@@ -167,6 +257,8 @@ const FILMS = [
     cap:'O olho-câmara' }
 ];
 
+const CAPS = {'Antes das vanguardas':'percurso-antes','O cinema absoluto':'percurso-absoluto','Cinema puro':'percurso-puro','Surrealismo':'percurso-surrealismo','O olho-câmara':'percurso-olho'};
+
 /* Emissão linear: posição calculada a partir de uma data fixa, igual para todos */
 const EPOCH = Date.UTC(2026,0,1,0,0,0);
 /* durações exatas (segundos) dos ficheiros do Internet Archive, confirmadas na API de metadados em 17-11-2026 */
@@ -205,7 +297,7 @@ function render(){
       <div class="label" style="margin-top:14px">Repara em</div>
       <ul>${f.obs.map(o=>`<li>${o}</li>`).join('')}</ul>
       <div class="links">
-        <span class="soon">Capítulo do percurso: “${f.cap}” · em construção</span>
+        <a href="#${CAPS[f.cap]}">Capítulo do percurso: “${f.cap}” →</a>
         <a href="${f.link}" target="_blank" rel="noopener">Ver no Internet Archive ↗</a>
       </div>`;
     setScene(f);
@@ -405,7 +497,37 @@ function loop(now){
 }
 
 $('play').onclick = () => { if (vid) { vid.currentTime = nowSlot().elapsed; vid.play().catch(()=>{}); } $('play').style.display='none'; };
-resize(); render(); setInterval(render, 1000); requestAnimationFrame(loop);
+/* ===== Navegação entre secções (#canal, #percurso, #percurso-capitulo) ===== */
+function nextAiring(i){ // próxima hora a que o filme i começa na emissão
+  const s = nowSlot(); let t = s.startedAt;
+  for (let k=0;k<FILMS.length;k++){ const j=(s.i+k)%FILMS.length; if (j===i && k>0) return t; t += FILMS[j].sec*1000; }
+  return t; // é o filme atual: próxima passagem daqui a um ciclo
+}
+function fillFilmCards(){
+  document.querySelectorAll('.film[data-film]').forEach(el=>{
+    const i=+el.dataset.film, f=FILMS[i], s=nowSlot();
+    const when = s.i===i ? 'em emissão agora' : 'próxima passagem às ' + fmt(new Date(nextAiring(i)));
+    const html = `<span class="tt">${f.t}</span><a href="#canal">${s.i===i?'Ver agora →':'Ir para o canal →'}</a>
+      <span class="dd">${f.a.split(',')[0]} · ${f.y} · ${mmss(f.sec)} · ${when}</span>`;
+    if (el._h !== html){ el.innerHTML = html; el._h = html; }
+  });
+}
+let view = null;
+function route(){
+  const h = (location.hash||'#canal').slice(1);
+  const v = h.startsWith('percurso') ? 'percurso' : 'canal';
+  if (v !== view){
+    view = v;
+    document.querySelectorAll('main,.page').forEach(el => el.hidden = el.id !== 'v-'+v);
+    document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.v===v));
+    document.title = 'experimentalcinema.net — ' + {canal:'Canal',percurso:'Percurso'}[v];
+    if (v==='canal'){ current=-1; render(); resize(); }
+    else if (vid){ vid.pause(); vid.removeAttribute('src'); vid.load(); vid.remove(); vid=null; }
+  }
+  if (v!=='canal'){ fillFilmCards(); const el=document.getElementById(h); if (el && h!==v) el.scrollIntoView(); else scrollTo(0,0); }
+}
+addEventListener('hashchange', route);
+resize(); route(); setInterval(()=>{ if (view==='canal') render(); else fillFilmCards(); }, 1000); requestAnimationFrame(loop);
 </script>
 </body>
 </html>
