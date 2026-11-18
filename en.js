@@ -655,6 +655,24 @@ window.EN = {
 "Imagens coloniais de Luca Comerio refilmadas e abrandadas até mostrarem a violência que escondiam.": "Luca Comerio’s colonial footage refilmed and slowed down until it shows the violence it hid.",
 "Diário de viagens pelo mundo montado plano a plano, por associação.": "A diary of travels around the world, cut shot by shot by association.",
 "Paisagens e cidades em câmara rápida e lenta, com música de Philip Glass.": "Landscapes and cities in time-lapse and slow motion, to music by Philip Glass.",
-"Continuação de Koyaanisqatsi sobre o trabalho no hemisfério sul.": "A sequel to Koyaanisqatsi about labour in the global South."
+"Continuação de Koyaanisqatsi sobre o trabalho no hemisfério sul.": "A sequel to Koyaanisqatsi about labour in the global South.",
+"Ficção improvisada; Mekas deu à primeira versão o primeiro prémio de cinema independente da Film Culture.": "An improvised fiction; Mekas gave the first version Film Culture’s first independent film award.",
+"Primeira longa de Mekas: jovens de Nova Iorque entre o desespero e a política, com poemas de Ginsberg.": "Mekas’s first feature: young New Yorkers between despair and politics, with poems by Ginsberg.",
+"Curta de Robert Frank a partir de um conto de Isaac Babel.": "A short by Robert Frank after a story by Isaac Babel.",
+"Comédia burlesca sobre dois rapazes que cortejam a mesma rapariga.": "A slapstick comedy about two young men courting the same girl.",
+"Fantasia a cores com monstros de Hollywood e estrelas do underground, nunca concluída.": "A colour fantasy with Hollywood monsters and underground stars, never finished.",
+"Duas projeções sobrepostas de corpos e sexo, feitas por Rubin ainda adolescente.": "Two superimposed projections of bodies and sex, made by Rubin as a teenager.",
+"Comédia improvisada com Taylor Mead e Winifred Bryan, que Rice não chegou a terminar.": "An improvised comedy with Taylor Mead and Winifred Bryan, which Rice never finished.",
+"Casais a beijar-se em grandes planos de três minutos.": "Couples kissing in three-minute close-ups.",
+"O sofá da Factory e o que acontece em cima dele.": "The Factory couch and what happens on it.",
+"Retratos filmados de três minutos dos visitantes da Factory.": "Three-minute filmed portraits of visitors to the Factory.",
+"Uma versão de A Laranja Mecânica com Gerard Malanga.": "A version of A Clockwork Orange with Gerard Malanga.",
+"Ficção científica de série B feita com amigos no Bronx.": "B-movie science fiction made with friends in the Bronx.",
+"A solidão de jovens em Nova Iorque, sem diálogos.": "The loneliness of young people in New York, without dialogue.",
+"Um rapaz e o seu carro personalizado, ao som de Dream Lover.": "A young man and his customised car, to the song Dream Lover.",
+"Versão livre de Prometeu com figuras do underground nova-iorquino.": "A free version of Prometheus with figures from the New York underground.",
+"Comédia satírica feita sobretudo com fotografias fixas.": "A satirical comedy made mostly from still photographs.",
+"Joe Dallesandro como prostituto, numa produção de Warhol.": "Joe Dallesandro as a hustler, in a Warhol production.",
+"Dallesandro e Holly Woodlawn: o underground de Warhol a chegar às salas comerciais.": "Dallesandro and Holly Woodlawn: the Warhol underground reaching commercial cinemas."
 }
 };
