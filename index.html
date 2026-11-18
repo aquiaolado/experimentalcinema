@@ -53,6 +53,21 @@
   .guide p{grid-column:1/-1;margin:4px 0 0;font-size:13px;color:#c9c4b9}
   .page .small{font-size:12.5px;color:var(--dim);margin-top:8px}
   @media (max-width:600px){.guide li{grid-template-columns:1fr}.guide .where{text-align:left}}
+  .theory{margin:28px 0 8px;padding:4px 0 0 18px;border-left:1px solid var(--line)}
+  .theory h3{margin-top:18px;color:var(--accent)}
+  .theory p{font-size:13.5px;color:#d6d1c6}
+  .theory b{font-weight:500;color:var(--ink)}
+  .reading{list-style:none;font-size:12.5px;color:var(--dim);margin:6px 0 14px;display:flex;flex-direction:column;gap:4px}
+  .reading li::before{content:"□ ";color:var(--accent)}
+  .see{font-size:12px;color:var(--dim)}
+  .see a{color:var(--ink)}
+  .cidx{list-style:none;columns:2;column-gap:28px;border-top:1px solid var(--line);margin-bottom:12px}
+  .cidx li{break-inside:avoid;border-bottom:1px solid var(--line)}
+  .cidx a{display:block;padding:8px 0;font-family:var(--serif);font-size:19px;text-decoration:none}
+  .cidx a:hover{color:var(--accent)}
+  @media (max-width:600px){.cidx{columns:1}}
+  .concept{padding-top:36px;margin-top:28px;border-top:1px solid var(--line)}
+  .concept h2{font-size:clamp(26px,4vw,34px)}
   .foot{margin-top:56px;font-size:12px;color:var(--dim);border:1px dashed var(--line);padding:12px 14px}
   main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0;min-height:calc(100vh - 64px)}
   @media (max-width:900px){main{grid-template-columns:1fr}}
@@ -111,7 +126,7 @@
   <nav>
     <a href="#canal" data-v="canal" class="on">Canal</a>
     <a href="#percurso" data-v="percurso">Percurso</a>
-    <span title="Em construção">Conceitos</span>
+    <a href="#conceitos" data-v="conceitos">Conceitos</a>
     <a href="#onde-ver" data-v="onde">Onde ver</a>
   </nav>
 </header>
@@ -155,7 +170,7 @@
     </div>
     <div class="note">
       A emissão é a mesma para toda a gente, como na televisão: quem entra agora apanha o filme a meio. Os filmes são mudos e passam em silêncio: as músicas acrescentadas às cópias que circulam são recentes e podem ter direitos de autor.
-      <div style="margin-top:8px;opacity:.6">v. 17-11-2026 · 5</div>
+      <div style="margin-top:8px;opacity:.6">v. 18-11-2026 · 1</div>
     </div>
   </aside>
 </main>
@@ -179,6 +194,21 @@
     <p>Émile Cohl era caricaturista e tinha feito parte dos Incoerentes, um grupo de artistas parisienses dos anos 1880 que troçava da arte séria com desenhos absurdos e trocadilhos visuais. Em 1908, com 51 anos, desenhou cerca de setecentas imagens, cada uma ligeiramente diferente da anterior, e filmou-as uma a uma. Estreado em agosto desse ano, em Paris, <i>Fantasmagorie</i> dura menos de dois minutos e é considerado o primeiro desenho animado.</p>
     <p>O que importa aqui não é a técnica, é a liberdade. Nada no filme obedece à lógica do mundo real: uma garrafa vira flor, a flor vira elefante, o boneco desfaz-se e volta a montar-se. Cohl percebeu que a imagem animada não tem de imitar nada. Essa ideia, de que o cinema pode inventar as suas próprias regras, é o ponto de partida de tudo o que vem a seguir.</p>
     <blockquote>O cinema não tem de copiar o mundo. Pode transformá-lo, fotograma a fotograma.</blockquote>
+    <div class="theory">
+      <h3>Ideias em jogo</h3>
+      <p><b>Um cinema de atrações.</b> Os historiadores Tom Gunning e André Gaudreault chamaram “cinema de atrações” ao cinema anterior a 1906–1908. Antes de aprender a contar histórias, o cinema mostrava: dirigia-se diretamente ao espectador, como o mágico ou o número de feira, e valia pelo choque, pela surpresa, pelo prazer de ver. Gunning sublinha que esta energia não desapareceu quando a narrativa tomou conta das salas. Passou para o cinema de vanguarda, que recupera precisamente essa relação frontal com quem vê. Por isso as vanguardas dos anos 1920 não são um corte com o primeiro cinema, mas um regresso a ele por outros meios.</p>
+      <p><b>Registar ou criar.</b> Uma corrente importante da teoria do cinema, que tem em André Bazin o seu nome mais citado, assenta na ideia de que a fotografia é uma marca do real: a imagem existe porque a luz de uma coisa tocou a película. A animação escapa a essa definição. Cada fotograma de <i>Fantasmagorie</i> foi feito à mão, e o movimento que vemos nunca existiu diante da câmara. Lev Manovich defendeu, já na era digital, que o cinema nasceu da animação e voltou a ela: o filme de imagem real seria apenas um caso particular de imagem fabricada. Cohl está, assim, na origem de uma pergunta que atravessa todo o percurso: o cinema é uma janela sobre o mundo ou uma superfície onde se inventa?</p>
+      <p><b>Metamorfose.</b> Anos mais tarde, Serguei Eisenstein, a escrever sobre os desenhos animados, deu um nome a esta capacidade de uma forma se transformar em qualquer outra: “plasmaticidade”. Via nela uma libertação, a recusa de uma forma fixa e definitiva. Em <i>Fantasmagorie</i> não há objetos estáveis, só passagens. É a primeira lição das vanguardas: o que interessa não é a coisa, é a transformação.</p>
+      <h3>Para ler</h3>
+      <ul class="reading">
+        <li>Tom Gunning, “The Cinema of Attractions: Early Film, Its Spectator and the Avant-Garde”, 1986</li>
+        <li>André Bazin, “Ontologia da imagem fotográfica”, 1945</li>
+        <li>Donald Crafton, <i>Emile Cohl, Caricature, and Film</i>, 1990</li>
+        <li>Serguei Eisenstein, notas sobre Disney, 1940–1941</li>
+        <li>Lev Manovich, <i>The Language of New Media</i>, 2001</li>
+      </ul>
+      <p class="see">Conceitos: <a href="#conceito-atracoes">cinema de atrações</a> · <a href="#conceito-fotograma">fotograma</a> · <a href="#conceito-vanguarda">vanguarda</a></p>
+    </div>
     <div class="film" data-film="0"></div>
   </article>
 
@@ -189,6 +219,21 @@
     <p>Walther Ruttmann foi o primeiro a mostrá-lo ao público, em Berlim, em 1921, com <i>Lichtspiel Opus I</i>, pintado à mão e acompanhado por música escrita de propósito. Os títulos que deu aos filmes, “Opus” seguido de um número, dizem tudo: ele pensava como um compositor. O sueco Viking Eggeling, por seu lado, passou anos a desenhar rolos de papel com figuras em sequência, à procura de uma espécie de gramática visual. A <i>Symphonie Diagonale</i>, feita com Erna Niemeyer, é o resultado dessa pesquisa.</p>
     <p>Em maio de 1925, a matinée “Der absolute Film”, em Berlim, juntou estes filmes numa mesma sessão. Eggeling morreu duas semanas depois. Ruttmann viria a deixar a abstração e a filmar cidades. Mas a pergunta que lançaram ficou: se a música pode emocionar sem contar nada, porque não a imagem?</p>
     <blockquote>Tema, variação, repetição, silêncio: as formas comportam-se como instrumentos.</blockquote>
+    <div class="theory">
+      <h3>Ideias em jogo</h3>
+      <p><b>A música como modelo.</b> Em <i>Do Espiritual na Arte</i>, publicado no fim de 1911, Wassily Kandinsky defendia que a pintura devia aprender com a música, a única arte que comove sem representar nada. “A cor é a tecla, o olho é o martelo, a alma é o piano de muitas cordas”, escreveu. Se uma sinfonia não precisa de imitar o canto dos pássaros, porque haveria um quadro de imitar uma paisagem? A ideia vinha de longe: no século XVIII, o jesuíta Louis-Bertrand Castel imaginou um cravo ocular que tocava cores, e em 1910 Scriabin escreveu uma parte para teclado de luzes no seu <i>Prometeu</i>. Mas só o cinema permitia dar à forma visual aquilo que faltava à pintura e sobrava à música: a duração.</p>
+      <p><b>Pintar com o tempo.</b> É esse o título de um texto de Ruttmann, “Malerei mit Zeit”, escrito por volta de 1919–1920. Para ele, a época moderna, das máquinas, da velocidade e das cidades, exigia uma arte em que o tempo fosse matéria e não apenas moldura. O quadro deixa de ser um espaço que se contempla e passa a ser um acontecimento que se atravessa. Por isso as formas de Ruttmann não “representam” nada, mas entram, crescem, chocam, desaparecem: comportam-se como motivos musicais.</p>
+      <p><b>Uma língua universal.</b> Eggeling e Hans Richter, que trabalharam juntos entre 1918 e 1921, foram mais longe e procuraram uma gramática. Num opúsculo de 1920, <i>Universelle Sprache</i>, propunham uma linguagem visual feita de elementos simples, linhas, ângulos, curvas, organizados por relações de contraste e de analogia, à maneira do contraponto. Eggeling falava de um “baixo contínuo da pintura”, a base harmónica sobre a qual se construiriam todas as composições. A <i>Symphonie Diagonale</i> é a demonstração dessa ideia: uma figura apresentada, desenvolvida, invertida, retirada.</p>
+      <p><b>Absoluto, não só abstrato.</b> A palavra “absoluto” diz mais do que “abstrato”. Não se trata apenas de não haver figuras reconhecíveis, mas de o filme não depender de nada exterior a ele: nem de um romance, nem de uma peça, nem de uma realidade a documentar. É a forma mais radical da pergunta modernista sobre o que é próprio de cada arte.</p>
+      <h3>Para ler</h3>
+      <ul class="reading">
+        <li>Wassily Kandinsky, <i>Do Espiritual na Arte</i>, 1911</li>
+        <li>Walther Ruttmann, “Malerei mit Zeit”, c. 1920</li>
+        <li>Viking Eggeling e Hans Richter, <i>Universelle Sprache</i>, 1920</li>
+        <li>William Moritz, “Abstract Film and Color Music”, 1986</li>
+      </ul>
+      <p class="see">Conceitos: <a href="#conceito-musica">música visual</a> · <a href="#conceito-abstracao">abstração e filme absoluto</a> · <a href="#conceito-ritmo">ritmo</a></p>
+    </div>
     <div class="film" data-film="1"></div>
     <div class="film" data-film="2"></div>
   </article>
@@ -200,6 +245,22 @@
     <p>Germaine Dulac foi a grande teórica desta ideia. Defendia um “cinema puro”, uma “sinfonia visual” em que as imagens se encadeiam pelo ritmo e pela sensação, como as notas numa partitura, e não pela necessidade de fazer avançar um enredo. Escreveu, deu conferências, dirigiu cineclubes, e em 1928 e 1929 fez pequenos filmes quase abstratos, como <i>Disque 957</i> e <i>Thèmes et variations</i>, construídos sobre reflexos, rodas e gestos de dança.</p>
     <p>Nem todo o cinema puro dispensa pessoas ou objetos. A diferença está na maneira de os olhar: um rosto, uma janela, um comboio valem pela forma e pelo movimento, não pelo que significam na história. É com esta bagagem que Dulac pega no argumento de Artaud, e é por isso que <i>La Coquille et le Clergyman</i> se vê melhor como uma sucessão de sensações do que como uma narrativa.</p>
     <blockquote>Não perguntes “o que acontece a seguir?”. Pergunta “o que estou a sentir agora?”.</blockquote>
+    <div class="theory">
+      <h3>Ideias em jogo</h3>
+      <p><b>A sétima arte.</b> Foi em Paris que o cinema começou a ser pensado como arte por direito próprio. O crítico italiano Ricciotto Canudo, num texto de 1911 e depois no <i>Manifesto das Sete Artes</i>, de 1923, apresentou-o como a síntese das artes do espaço (arquitetura, escultura, pintura) e das artes do tempo (música, dança, poesia). A expressão “sétima arte” vem daí. Se o cinema é uma arte, tem de ter uma essência, e a pergunta passa a ser: qual?</p>
+      <p><b>Fotogenia.</b> A primeira resposta francesa foi a fotogenia. Louis Delluc usou a palavra em 1920; Jean Epstein, em <i>Bonjour cinéma</i> (1921) e noutros textos, desenvolveu-a. Fotogénico é aquilo que ganha valor ao ser filmado, aquilo que a câmara revela e que o olho, sozinho, não vê: um rosto em grande plano que se torna paisagem, um objeto que parece ganhar vida. Epstein insistia que só os aspetos móveis do mundo são fotogénicos. A fotogenia não é uma qualidade das coisas, é um acontecimento do cinema.</p>
+      <p><b>A sinfonia visual.</b> Dulac levou a ideia ao limite. Em textos como “Les esthétiques, les entraves, la cinégraphie intégrale” (1927), defendia que o verdadeiro cinema, a que chamava “cinegrafia”, seria uma sinfonia visual de imagens ritmadas, em que o movimento e a luz valem por si. A narrativa e o ator eram, para ela, entraves herdados do teatro e do romance. A palavra “puro” não quer dizer limpo nem bonito: quer dizer próprio do meio, sem empréstimos.</p>
+      <p><b>Para lá da história.</b> Esta teoria não proibia a narrativa, mas mudava a hierarquia. A personagem e o enredo passam a ser pretextos para o ritmo, a sensação, o estado interior. A sobreposição deixa de ser um truque e torna-se maneira de pensar, a montagem acelerada torna-se emoção física. Dulac via a música como horizonte, tal como os alemães, mas chegava lá pela psicologia e não pela geometria.</p>
+      <h3>Para ler</h3>
+      <ul class="reading">
+        <li>Ricciotto Canudo, <i>Manifesto das Sete Artes</i>, 1923</li>
+        <li>Louis Delluc, <i>Photogénie</i>, 1920</li>
+        <li>Jean Epstein, <i>Bonjour cinéma</i>, 1921</li>
+        <li>Germaine Dulac, “Les esthétiques, les entraves, la cinégraphie intégrale”, 1927</li>
+        <li>Richard Abel (org.), <i>French Film Theory and Criticism, 1907–1939</i>, 1988</li>
+      </ul>
+      <p class="see">Conceitos: <a href="#conceito-setima">sétima arte</a> · <a href="#conceito-fotogenia">fotogenia</a> · <a href="#conceito-puro">cinema puro</a> · <a href="#conceito-narrativa">narrativa e anti-narrativa</a></p>
+    </div>
     <div class="film" data-film="3"></div>
   </article>
 
@@ -210,6 +271,22 @@
     <p>O poeta e homem de teatro Antonin Artaud escreveu <i>La Coquille et le Clergyman</i> com essa ambição: um filme que agisse diretamente sobre o espectador, sem passar pela explicação. Germaine Dulac realizou-o, e a estreia, em fevereiro de 1928, no Studio des Ursulines, em Paris, acabou em escândalo: um grupo de surrealistas interrompeu a sessão aos insultos. Artaud sentia que Dulac tinha suavizado o seu argumento; os surrealistas viam nela uma estranha ao grupo. Na Grã-Bretanha, o filme foi proibido com uma frase que ficou célebre: era tão obscuro que quase não tinha sentido, e se tivesse, seria sem dúvida condenável.</p>
     <p>Um ano depois, <i>Un chien andalou</i>, de Luis Buñuel e Salvador Dalí, ficaria com o título de grande filme surrealista. Mas foi o filme de Dulac e Artaud que abriu o caminho, e é ele que hoje se pode ver aqui, já em domínio público.</p>
     <blockquote>Portas que dão para outras portas: o filme segue a lógica do desejo, não a do relógio.</blockquote>
+    <div class="theory">
+      <h3>Ideias em jogo</h3>
+      <p><b>Automatismo.</b> No manifesto de 1924, Breton define o surrealismo como um automatismo psíquico puro, através do qual se procura exprimir o funcionamento real do pensamento, sem o controlo da razão e fora de qualquer preocupação estética ou moral. A escrita automática, os sonhos anotados ao acordar, os jogos coletivos como o cadáver esquisito, tudo servia para contornar a censura consciente. O cinema prometia fazer o mesmo com imagens.</p>
+      <p><b>O encontro fortuito.</b> Os surrealistas adotaram como emblema uma frase de Lautréamont: “belo como o encontro fortuito, numa mesa de dissecação, de uma máquina de costura e de um guarda-chuva”. É uma definição de montagem. A imagem surrealista nasce da aproximação de realidades distantes, e quanto mais distantes, mais forte a faísca. Breton contou que, nos anos 1910, em Nantes, entrava com Jacques Vaché nas salas de cinema ao acaso, a meio da sessão, e saía antes do fim, para colar fragmentos de filmes diferentes na cabeça. Era já uma forma de ver contra a narrativa.</p>
+      <p><b>O sonho como máquina.</b> A leitura de Freud está por todo o lado. Em <i>A Interpretação dos Sonhos</i> (1900), o sonho trabalha por condensação (várias imagens fundidas numa só) e deslocamento (a emoção passa de um objeto para outro). As sobreposições de <i>La Coquille et le Clergyman</i> são condensações visíveis; a concha, o vidro que se parte, as portas, são deslocamentos de um desejo que não pode dizer-se diretamente.</p>
+      <p><b>Artaud contra o cinema puro.</b> No texto “Cinéma et réalité”, publicado com o argumento em 1927, Artaud recusa dois caminhos: o cinema psicológico, que conta histórias, e o cinema puro e abstrato, que lhe parecia decorativo. Queria imagens que agissem diretamente sobre o espírito, choques e situações nascidas do encontro entre objetos, formas e gestos. A tensão entre Artaud, que queria o choque, e Dulac, que vinha da sinfonia visual, explica tanto a beleza do filme como a zanga da estreia.</p>
+      <h3>Para ler</h3>
+      <ul class="reading">
+        <li>André Breton, <i>Manifesto do Surrealismo</i>, 1924</li>
+        <li>Antonin Artaud, “Cinéma et réalité”, 1927</li>
+        <li>Sigmund Freud, <i>A Interpretação dos Sonhos</i>, 1900</li>
+        <li>André Breton, “Comme dans un bois”, 1951</li>
+        <li>Paul Hammond (org.), <i>The Shadow and Its Shadow: Surrealist Writings on the Cinema</i>, 1978</li>
+      </ul>
+      <p class="see">Conceitos: <a href="#conceito-automatismo">automatismo e lógica do sonho</a> · <a href="#conceito-montagem">montagem</a></p>
+    </div>
     <div class="film" data-film="3"></div>
   </article>
 
@@ -220,10 +297,160 @@
     <p><i>O Homem da Câmara de Filmar</i>, de 1929, é a demonstração prática dessa teoria. Abre com um aviso: é uma experiência de cinema sem intertítulos, sem argumento, sem cenários e sem atores. Filmado em várias cidades soviéticas, mostra um dia de vida urbana, do despertar à noite. Mas mostra também quem filma (o operador Mikhail Kaufman, irmão de Vertov) e quem monta (Yelizaveta Svilova, mulher de Vertov, que vemos a cortar e a colar a película), e o público na sala a ver o próprio filme.</p>
     <p>É um filme sobre o cinema a pensar-se a si mesmo. Câmara lenta, aceleração, ecrã dividido, sobreposição, imagem parada: quase todos os recursos que o cinema experimental explorou nas décadas seguintes estão aqui. Em 2014, uma votação da revista <i>Sight and Sound</i> elegeu-o o melhor documentário de sempre.</p>
     <blockquote>A câmara não regista o mundo. Reinventa-o, e mostra-nos como o faz.</blockquote>
+    <div class="theory">
+      <h3>Ideias em jogo</h3>
+      <p><b>O olho mecânico.</b> Num texto de 1923, Vertov põe a câmara a falar na primeira pessoa: “Eu sou o cinema-olho. Eu sou um olho mecânico. Eu, máquina, mostro-vos o mundo como só eu o posso ver.” O olho humano é lento, preso a um corpo, a um ponto de vista. A câmara pode subir, mergulhar, parar o tempo, acelerá-lo, estar em vários sítios ao mesmo tempo. Não se trata de copiar a visão humana, mas de a ultrapassar e de a reeducar.</p>
+      <p><b>A teoria dos intervalos.</b> No manifesto “Nós”, de 1922, Vertov afirma que o material da arte do movimento não são os movimentos, mas os intervalos: as passagens de um movimento para outro. O sentido não está em cada plano, está na relação entre eles, na velocidade, na direção, na luz, na escala que mudam de um para o outro. É uma teoria da montagem como composição, próxima das ideias musicais dos alemães, mas posta ao serviço do mundo real.</p>
+      <p><b>Montagem e debate soviético.</b> Os anos 1920 soviéticos foram um laboratório de teoria. Lev Kuleshov mostrou que o mesmo plano de um rosto muda de sentido conforme o plano que vem a seguir. Eisenstein defendia uma montagem de choque, de conflito entre planos, ao serviço de um argumento. Vertov rejeitava o argumento e o ator, e Eisenstein retribuiu, acusando <i>O Homem da Câmara de Filmar</i> de malabarismo formal sem motivo. A discussão não era só estética: era sobre o que um cinema revolucionário devia ser.</p>
+      <p><b>O dispositivo à vista e o inconsciente ótico.</b> Ao mostrar o operador, a montadora e a sala, Vertov impede-nos de esquecer que estamos a ver um filme. É uma lição que o cinema moderno retomou muitas vezes, de Godard ao cinema estrutural. Poucos anos depois, Walter Benjamin escreveu que a câmara nos abre um “inconsciente ótico”: o grande plano e a câmara lenta revelam estruturas do movimento que o olhar normal não apanha. O cinema-olho é uma forma de conhecimento. E o nome ficou: o <i>cinéma vérité</i> francês dos anos 1960 é uma homenagem direta ao Kino-Pravda, o “cinema-verdade” de Vertov.</p>
+      <h3>Para ler</h3>
+      <ul class="reading">
+        <li>Dziga Vertov, “Nós”, 1922, e “Kinoks: uma revolução”, 1923</li>
+        <li>Annette Michelson (org.), <i>Kino-Eye: The Writings of Dziga Vertov</i>, 1984</li>
+        <li>Walter Benjamin, “A obra de arte na época da sua reprodutibilidade técnica”, 1935–1936</li>
+        <li>Serguei Eisenstein, <i>A Forma do Filme</i> (ensaios dos anos 1920 e 1930)</li>
+      </ul>
+      <p class="see">Conceitos: <a href="#conceito-olho">cinema-olho</a> · <a href="#conceito-intervalo">intervalo</a> · <a href="#conceito-montagem">montagem</a> · <a href="#conceito-reflexividade">reflexividade</a></p>
+    </div>
     <div class="film" data-film="4"></div>
   </article>
 
   <p class="foot">Todos os filmes do percurso estão em domínio público na União Europeia: passaram mais de 70 anos sobre a morte dos seus autores. Os outros títulos referidos no texto são mencionados como contexto e não passam no canal.</p>
+</section>
+
+<section class="page" id="v-conceitos" hidden>
+  <div class="kicker">Conceitos</div>
+  <h1>Palavras para ver<br><i>de outra maneira</i></h1>
+  <p class="lede">Um pequeno vocabulário do cinema experimental. Cada entrada explica uma ideia, de onde vem, quem a pensou, e onde a podes reconhecer nos filmes que passam no canal. Não precisas de ler tudo por ordem: segue as ligações.</p>
+  <ul class="cidx">
+    <li><a href="#conceito-vanguarda">Vanguarda</a></li>
+    <li><a href="#conceito-atracoes">Cinema de atrações</a></li>
+    <li><a href="#conceito-fotograma">Fotograma</a></li>
+    <li><a href="#conceito-intervalo">Intervalo</a></li>
+    <li><a href="#conceito-montagem">Montagem</a></li>
+    <li><a href="#conceito-ritmo">Ritmo</a></li>
+    <li><a href="#conceito-musica">Música visual</a></li>
+    <li><a href="#conceito-abstracao">Abstração e filme absoluto</a></li>
+    <li><a href="#conceito-setima">Sétima arte</a></li>
+    <li><a href="#conceito-fotogenia">Fotogenia</a></li>
+    <li><a href="#conceito-puro">Cinema puro</a></li>
+    <li><a href="#conceito-narrativa">Narrativa e anti-narrativa</a></li>
+    <li><a href="#conceito-automatismo">Automatismo e lógica do sonho</a></li>
+    <li><a href="#conceito-olho">Cinema-olho</a></li>
+    <li><a href="#conceito-reflexividade">Reflexividade</a></li>
+    <li><a href="#conceito-dominio">Domínio público</a></li>
+  </ul>
+
+  <article class="concept" id="conceito-vanguarda">
+    <h2>Vanguarda</h2>
+    <p>A palavra vem do vocabulário militar: a vanguarda é a parte do exército que avança à frente das outras. No século XIX passou para a política e, depois, para a arte, para designar quem abre caminho antes de toda a gente. Nas primeiras décadas do século XX, as vanguardas (futurismo, expressionismo, dadaísmo, construtivismo, surrealismo) multiplicaram-se em manifestos, grupos e polémicas.</p>
+    <p>O teórico alemão Peter Bürger, na <i>Teoria da Vanguarda</i> (1974), propôs uma distinção útil: o que define as vanguardas históricas não é só inventar estilos novos, é atacar a própria instituição da arte, a ideia de que a arte é uma esfera separada da vida. O cinema, arte nova, popular e industrial, era o terreno ideal para esse ataque: não tinha tradição a defender.</p>
+    <p class="see">No percurso: <a href="#percurso">todos os capítulos</a></p>
+  </article>
+
+  <article class="concept" id="conceito-atracoes">
+    <h2>Cinema de atrações</h2>
+    <p>Expressão proposta por Tom Gunning e André Gaudreault para descrever o cinema dos primeiros anos, que se dirige diretamente ao espectador para o espantar, em vez de o absorver numa história. Gunning foi buscar a palavra “atração” a Eisenstein, que nos anos 1920 falava de uma “montagem de atrações”, feita de choques calculados para agir sobre o público.</p>
+    <p>A ideia mostra que a narrativa não é a forma natural do cinema, é uma forma que se impôs historicamente. O cinema experimental pode ser lido como a persistência dessa outra possibilidade.</p>
+    <p class="see">No percurso: <a href="#percurso-antes">Antes das vanguardas</a> · No canal: <i>Fantasmagorie</i></p>
+  </article>
+
+  <article class="concept" id="conceito-fotograma">
+    <h2>Fotograma</h2>
+    <p>Cada uma das imagens fixas que compõem uma película. No cinema mudo, projetavam-se normalmente entre 16 e 24 por segundo; o movimento nasce da sucessão. Para o espectador comum, o fotograma é invisível. Para o cineasta experimental, é a unidade de base, como a nota para o compositor.</p>
+    <p>Quem anima trabalha fotograma a fotograma: decide o que acontece em cada vigésimo quarto de segundo. Daí que a animação tenha sido, desde Cohl, um laboratório do cinema experimental. Muito mais tarde, cineastas como Peter Kubelka levaram a ideia ao extremo, compondo filmes em que cada fotograma conta.</p>
+    <p class="see">No percurso: <a href="#percurso-antes">Antes das vanguardas</a>, <a href="#percurso-absoluto">O cinema absoluto</a></p>
+  </article>
+
+  <article class="concept" id="conceito-intervalo">
+    <h2>Intervalo</h2>
+    <p>Para Dziga Vertov, no manifesto “Nós” (1922), o verdadeiro material do cinema não são os movimentos filmados, mas os intervalos entre eles: a passagem de um plano a outro, com tudo o que muda nessa passagem (velocidade, direção, escala, luz, distância). Um filme é uma organização de intervalos, como uma peça musical é uma organização de relações entre notas.</p>
+    <p>A ideia desloca a atenção do conteúdo de cada imagem para o que se passa entre as imagens. É aí, defende Vertov, que o pensamento do filme acontece.</p>
+    <p class="see">No percurso: <a href="#percurso-olho">O olho-câmara</a> · No canal: <i>O Homem da Câmara de Filmar</i></p>
+  </article>
+
+  <article class="concept" id="conceito-montagem">
+    <h2>Montagem</h2>
+    <p>A operação de cortar e juntar planos. Nos anos 1920 tornou-se o centro de uma intensa reflexão teórica, sobretudo na União Soviética. Lev Kuleshov mostrou que o sentido de um plano depende do plano seguinte: o mesmo rosto parece faminto, triste ou apaixonado conforme o que se lhe junta. Eisenstein pensou a montagem como conflito, Vertov como intervalo.</p>
+    <p>Fora da Rússia, a montagem foi ritmo (Dulac, Gance), choque poético (os surrealistas e a imagem de Lautréamont) e composição musical (Ruttmann). Em todos os casos, a ideia é a mesma: o cinema não está só no que se filma, está no que se faz com o que se filmou.</p>
+    <p class="see">No percurso: <a href="#percurso-surrealismo">Surrealismo</a>, <a href="#percurso-olho">O olho-câmara</a></p>
+  </article>
+
+  <article class="concept" id="conceito-ritmo">
+    <h2>Ritmo</h2>
+    <p>A organização do tempo de um filme: a duração de cada plano, a velocidade dos movimentos no interior da imagem, a frequência dos cortes, os regressos e as pausas. Nas vanguardas, o ritmo é muitas vezes o princípio que substitui a história. Hans Richter chamou a um dos seus primeiros filmes <i>Rhythmus 21</i>; os textos de Dulac voltam constantemente às “imagens ritmadas”.</p>
+    <p>Vale a pena ver um filme do canal só a contar o tempo: onde acelera, onde abranda, onde repete. É uma forma de o ouvir com os olhos.</p>
+    <p class="see">No percurso: <a href="#percurso-absoluto">O cinema absoluto</a>, <a href="#percurso-puro">Cinema puro</a></p>
+  </article>
+
+  <article class="concept" id="conceito-musica">
+    <h2>Música visual</h2>
+    <p>A ambição de fazer com formas e cores aquilo que a música faz com sons: comover sem representar. Tem uma longa pré-história, do cravo ocular imaginado por Louis-Bertrand Castel no século XVIII ao teclado de luzes do <i>Prometeu</i> de Scriabin (1910), e ganha formulação teórica com Kandinsky, que via na música o modelo de uma arte abstrata.</p>
+    <p>Está ligada à ideia de sinestesia, a correspondência entre sentidos (ouvir cores, ver sons). O cinema absoluto alemão e, mais tarde, a obra de Oskar Fischinger e Norman McLaren são os seus grandes momentos. Os títulos ajudam: <i>Opus</i>, <i>Sinfonia</i>, <i>Temas e variações</i>.</p>
+    <p class="see">No percurso: <a href="#percurso-absoluto">O cinema absoluto</a> · No canal: <i>Lichtspiel Opus III</i>, <i>Symphonie Diagonale</i></p>
+  </article>
+
+  <article class="concept" id="conceito-abstracao">
+    <h2>Abstração e filme absoluto</h2>
+    <p>Um filme abstrato não mostra figuras reconhecíveis: só formas, linhas, cores, luz. O “filme absoluto”, nome usado na Alemanha dos anos 1920, vai mais longe: é um filme que não depende de nada exterior a si mesmo, nem de uma história, nem de uma peça, nem de uma realidade a registar. Tudo o que tem sentido nele é próprio do cinema.</p>
+    <p>A abstração não é ausência de conteúdo. O que se perde em reconhecimento ganha-se em atenção: à forma, ao movimento, ao tempo. É uma educação do olhar.</p>
+    <p class="see">No percurso: <a href="#percurso-absoluto">O cinema absoluto</a></p>
+  </article>
+
+  <article class="concept" id="conceito-setima">
+    <h2>Sétima arte</h2>
+    <p>Expressão de Ricciotto Canudo, crítico italiano radicado em Paris, que no <i>Manifesto das Sete Artes</i> (1923) apresentou o cinema como a síntese das artes do espaço e das artes do tempo. A fórmula ficou e entrou na linguagem corrente.</p>
+    <p>Mais do que a contagem, importa o gesto: afirmar que o cinema não é um divertimento menor nem um simples registo, mas uma arte com linguagem própria. A partir daí, a pergunta sobre essa linguagem própria alimenta toda a teoria francesa dos anos 1920.</p>
+    <p class="see">No percurso: <a href="#percurso-puro">Cinema puro</a></p>
+  </article>
+
+  <article class="concept" id="conceito-fotogenia">
+    <h2>Fotogenia</h2>
+    <p>Conceito central da teoria francesa dos anos 1920, usado por Louis Delluc e desenvolvido por Jean Epstein. Fotogénico é aquilo que a câmara revela e acrescenta ao mundo: um gesto, um rosto, um objeto que, filmado, ganha uma intensidade que não tinha. Epstein defendia que só os aspetos móveis do mundo podem ser fotogénicos, porque o cinema é, antes de tudo, movimento no tempo.</p>
+    <p>A fotogenia é difícil de definir de propósito: é aquilo que escapa às palavras e que só o cinema mostra. Por isso foi também um argumento para a autonomia do cinema face à literatura.</p>
+    <p class="see">No percurso: <a href="#percurso-puro">Cinema puro</a></p>
+  </article>
+
+  <article class="concept" id="conceito-puro">
+    <h2>Cinema puro</h2>
+    <p>Corrente francesa dos anos 1920, defendida sobretudo por Germaine Dulac, que queria libertar o cinema das formas herdadas do teatro e do romance. O cinema puro, ou “cinegrafia integral”, seria uma sinfonia visual de imagens ritmadas, em que o movimento, a luz e a forma valem por si mesmos. O filme de Henri Chomette <i>Cinq minutes de cinéma pur</i> (1925) dá nome à ideia.</p>
+    <p>Distingue-se do filme absoluto alemão pela origem: os alemães partiam da pintura abstrata; os franceses partiam do cinema narrativo impressionista e da vontade de exprimir estados interiores.</p>
+    <p class="see">No percurso: <a href="#percurso-puro">Cinema puro</a> · No canal: <i>La Coquille et le Clergyman</i></p>
+  </article>
+
+  <article class="concept" id="conceito-narrativa">
+    <h2>Narrativa e anti-narrativa</h2>
+    <p>O cinema dominante organiza-se em torno de uma história: personagens com objetivos, causas e efeitos, princípio, meio e fim, uma montagem que se esconde para não distrair. O cinema experimental define-se muitas vezes contra este modelo, mas não há uma única alternativa. Pode substituir a história pelo ritmo (cinema absoluto), pela sensação (cinema puro), pela lógica do sonho (surrealismo) ou pela organização do real (Vertov).</p>
+    <p>Uma boa pergunta para fazer a qualquer filme do canal: se não é uma história que o mantém unido, o que é?</p>
+    <p class="see">No percurso: <a href="#percurso">todos os capítulos</a></p>
+  </article>
+
+  <article class="concept" id="conceito-automatismo">
+    <h2>Automatismo e lógica do sonho</h2>
+    <p>No <i>Manifesto do Surrealismo</i> (1924), André Breton define o surrealismo como automatismo psíquico puro: exprimir o funcionamento real do pensamento sem o controlo da razão. No cinema, isto traduz-se numa montagem que encadeia imagens por associação e não por causalidade, como acontece nos sonhos.</p>
+    <p>A leitura de Freud fornece as ferramentas: a condensação (várias imagens numa só, como nas sobreposições) e o deslocamento (o desejo que passa de um objeto para outro). Num filme surrealista não se pergunta o que acontece, pergunta-se o que liga uma imagem à seguinte.</p>
+    <p class="see">No percurso: <a href="#percurso-surrealismo">Surrealismo</a> · No canal: <i>La Coquille et le Clergyman</i></p>
+  </article>
+
+  <article class="concept" id="conceito-olho">
+    <h2>Cinema-olho</h2>
+    <p>Em russo, Kino-Glaz: o programa de Dziga Vertov e do grupo dos Kinoks. A câmara é um olho mecânico, mais perfeito e mais livre do que o humano, capaz de captar a vida “de improviso” e de a reorganizar pela montagem. Vertov recusava o argumento, o ator, o cenário: tudo o que vinha do teatro.</p>
+    <p>A série de atualidades Kino-Pravda (“cinema-verdade”), que Vertov dirigiu entre 1922 e 1925, deu nome, quarenta anos depois, ao <i>cinéma vérité</i> de Jean Rouch e Edgar Morin.</p>
+    <p class="see">No percurso: <a href="#percurso-olho">O olho-câmara</a> · No canal: <i>O Homem da Câmara de Filmar</i></p>
+  </article>
+
+  <article class="concept" id="conceito-reflexividade">
+    <h2>Reflexividade</h2>
+    <p>Um filme é reflexivo quando mostra o seu próprio funcionamento: a câmara, a montagem, a projeção, o espectador. Em vez de nos fazer esquecer que estamos a ver um filme, lembra-nos disso a cada passo, e convida-nos a pensar sobre o que vemos e como o vemos.</p>
+    <p>Walter Benjamin escreveu que a câmara nos dá acesso a um “inconsciente ótico”: o grande plano e a câmara lenta revelam aquilo que o olhar normal não apanha. A reflexividade junta as duas coisas: o cinema mostra o mundo e mostra-se a mostrar.</p>
+    <p class="see">No percurso: <a href="#percurso-olho">O olho-câmara</a> · No canal: <i>O Homem da Câmara de Filmar</i>, e as mãos de Cohl em <i>Fantasmagorie</i></p>
+  </article>
+
+  <article class="concept" id="conceito-dominio">
+    <h2>Domínio público</h2>
+    <p>Na União Europeia, um filme entra em domínio público 70 anos depois da morte do último sobrevivente de quatro pessoas: o realizador, o autor do argumento, o autor dos diálogos e o compositor da música feita para o filme. A contagem começa a 1 de janeiro do ano seguinte. Uma vez em domínio público, qualquer pessoa pode mostrar, copiar e difundir o filme.</p>
+    <p>É por isso que o canal começa nos anos 1900 a 1920, e é por isso que os filmes passam em silêncio: muitas cópias em circulação trazem bandas sonoras recentes, que têm os seus próprios direitos.</p>
+  </article>
 </section>
 
 <section class="page" id="v-onde" hidden>
@@ -577,16 +804,16 @@ function fillFilmCards(){
 let view = null;
 function route(){
   const h = (location.hash||'#canal').slice(1);
-  const v = h.startsWith('percurso') ? 'percurso' : h==='onde-ver' ? 'onde' : 'canal';
+  const v = h.startsWith('percurso') ? 'percurso' : h.startsWith('conceito') ? 'conceitos' : h==='onde-ver' ? 'onde' : 'canal';
   if (v !== view){
     view = v;
     document.querySelectorAll('main,.page').forEach(el => el.hidden = el.id !== 'v-'+v);
     document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.v===v));
-    document.title = 'experimentalcinema.net — ' + {canal:'Canal',percurso:'Percurso',onde:'Onde ver'}[v];
+    document.title = 'experimentalcinema.net — ' + {canal:'Canal',percurso:'Percurso',conceitos:'Conceitos',onde:'Onde ver'}[v];
     if (v==='canal'){ current=-1; render(); resize(); }
     else if (vid){ vid.pause(); vid.removeAttribute('src'); vid.load(); vid.remove(); vid=null; }
   }
-  if (v!=='canal'){ fillFilmCards(); const el=document.getElementById(h); if (el && h.startsWith('percurso-')) el.scrollIntoView(); else scrollTo(0,0); }
+  if (v!=='canal'){ fillFilmCards(); const el=document.getElementById(h); if (el && (h.startsWith('percurso-') || h.startsWith('conceito-'))) el.scrollIntoView(); else scrollTo(0,0); }
 }
 addEventListener('hashchange', route);
 resize(); route(); setInterval(()=>{ if (view==='canal') render(); else fillFilmCards(); }, 1000); requestAnimationFrame(loop);
