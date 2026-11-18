@@ -643,6 +643,11 @@ window.EN = {
 "Nova Iorque deformada por lentes e prismas, numa sinfonia de cidade.": "New York distorted by lenses and prisms, in a city symphony.",
 "Poema de Anaïs Nin filmado em sobreposições aquáticas pelo seu marido.": "A poem by Anaïs Nin filmed in watery superimpositions by her husband.",
 "Imagens do vudu filmadas por Deren no Haiti, montadas depois da sua morte.": "Footage of vodou filmed by Deren in Haiti, edited after her death.",
-"Retrato de Ornette Coleman, último filme de Clarke.": "A portrait of Ornette Coleman, Clarke’s last film."
+"Retrato de Ornette Coleman, último filme de Clarke.": "A portrait of Ornette Coleman, Clarke’s last film.",
+"Diário da guerra em 8 mm, com imagens de arquivo da Segunda Guerra Mundial vistas a partir da casa, no tempo do Vietname.": "A war diary on 8mm, with archive images of the Second World War seen from home, at the time of Vietnam.",
+"O cão da família, morto, filmado a decompor-se ao longo das estações.": "The family dog, dead, filmed decomposing through the seasons.",
+"Um filme sobre a luz e as formas comuns, sem história, construído como uma adivinha.": "A film about light and ordinary shapes, without story, built like a riddle.",
+"Autobiografia em cinco partes, feita com filmes de família e imagens de Brakhage.": "An autobiography in five parts, made from home movies and Brakhage’s own footage.",
+"Found footage de um filme educativo e de desenhos animados, sobre a violência.": "Found footage from an educational film and cartoons, about violence."
 }
 };
