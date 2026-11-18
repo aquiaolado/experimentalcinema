@@ -648,6 +648,13 @@ window.EN = {
 "O cão da família, morto, filmado a decompor-se ao longo das estações.": "The family dog, dead, filmed decomposing through the seasons.",
 "Um filme sobre a luz e as formas comuns, sem história, construído como uma adivinha.": "A film about light and ordinary shapes, without story, built like a riddle.",
 "Autobiografia em cinco partes, feita com filmes de família e imagens de Brakhage.": "An autobiography in five parts, made from home movies and Brakhage’s own footage.",
-"Found footage de um filme educativo e de desenhos animados, sobre a violência.": "Found footage from an educational film and cartoons, about violence."
+"Found footage de um filme educativo e de desenhos animados, sobre a violência.": "Found footage from an educational film and cartoons, about violence.",
+"Oitenta minutos de nádegas a caminhar, com as vozes dos participantes; Fluxus e retrato serial.": "Eighty minutes of walking bottoms, with the participants’ voices; Fluxus and serial portrait.",
+"Recordações de basebol, a história americana e o diário de um assassino em texto corrido no ecrã.": "Baseball memorabilia, American history and a would-be assassin’s diary scrolling across the screen.",
+"A cineasta interroga a mãe sobre a sua juventude na Alemanha nazi.": "The filmmaker questions her mother about her youth in Nazi Germany.",
+"Imagens coloniais de Luca Comerio refilmadas e abrandadas até mostrarem a violência que escondiam.": "Luca Comerio’s colonial footage refilmed and slowed down until it shows the violence it hid.",
+"Diário de viagens pelo mundo montado plano a plano, por associação.": "A diary of travels around the world, cut shot by shot by association.",
+"Paisagens e cidades em câmara rápida e lenta, com música de Philip Glass.": "Landscapes and cities in time-lapse and slow motion, to music by Philip Glass.",
+"Continuação de Koyaanisqatsi sobre o trabalho no hemisfério sul.": "A sequel to Koyaanisqatsi about labour in the global South."
 }
 };
