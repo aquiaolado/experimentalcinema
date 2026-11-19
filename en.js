@@ -221,7 +221,8 @@ window.EN = {
 "Obras": "Key films",
 "Obras comentadas:": "Films discussed:",
 "Cineasta:": "Filmmaker:",
-"Ler sobre o filme": "Read about the film"
+"Ler sobre o filme": "Read about the film",
+"Cineastas:": "Filmmakers:"
 },
 "ch": {
 "vanguardas": {

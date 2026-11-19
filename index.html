@@ -3139,6 +3139,19 @@ function showList(sel, intro, idxId, navId, base, h){
 }
 const WORKS = {};
 document.querySelectorAll('#v-obras .work').forEach(w => { const ft = w.querySelector('.where')?.dataset.ft; if (ft) WORKS[ft] = w.id; });
+(function xref(){
+  const ps=[...document.querySelectorAll('#v-cineastas .person')], ws=[...document.querySelectorAll('#v-obras .work')];
+  const nm=e=>e.querySelector('h2').innerHTML;
+  document.querySelectorAll('#v-percurso .chap, #v-conceitos .concept').forEach(c=>{
+    if(!c.id) return; const sel=`a[href="#${c.id}"]`;
+    const P=ps.filter(x=>x.querySelector(sel)), W=ws.filter(x=>x.querySelector(sel));
+    if(!P.length && !W.length) return;
+    const d=document.createElement('div'); d.className='xref';
+    d.innerHTML=(P.length?`<p class="see">${T('Cineastas:')} ${P.map(x=>`<a href="#${x.id}">${nm(x)}</a>`).join(' · ')}</p>`:'')
+      +(W.length?`<p class="see">${T('Obras comentadas:')} ${W.map(x=>`<a href="#${x.id}">${nm(x)}</a>`).join(' · ')}</p>`:'');
+    c.appendChild(d);
+  });
+})();
 function showPerson(h){
   const p = showList('#v-cineastas .person','cintro','pidx','cinnav','cineastas',h);
   if (p && !p._w){ p._w = 1; const ws = [...document.querySelectorAll(`#v-obras .work[data-by~="${p.id}"]`)];
