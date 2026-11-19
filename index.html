@@ -85,6 +85,12 @@
   .pidx span{display:block;color:var(--dim);font-size:15px;margin-top:2px}
   .person h2{font-size:clamp(30px,5vw,44px)}
   .person .sum{font-family:var(--serif);font-size:20px;font-style:italic;margin:6px 0 18px}
+  #sres h3{margin-top:28px}
+  #sres ul{list-style:none;border-top:1px solid var(--line)}
+  #sres li{border-bottom:1px solid var(--line);padding:9px 0}
+  #sres li a{text-decoration:none;font-family:var(--serif);font-size:19px}
+  #sres li a:hover{color:var(--accent)}
+  #sres li small{display:block;color:var(--dim);font-size:13px;margin-top:2px}
   .concept{padding-top:36px;margin-top:28px;border-top:1px solid var(--line)}
   .concept h2{font-size:clamp(26px,4vw,34px)}
   .page.wide{max-width:960px}
@@ -183,6 +189,7 @@
     <a href="#conceitos" data-v="conceitos">Conceitos</a>
     <a href="#filmoteca" data-v="filmoteca">Filmoteca</a>
     <a href="#onde-ver" data-v="onde">Onde ver</a>
+    <a href="#pesquisa" data-v="pesquisa">Pesquisa</a>
     <a href="?lang=en" class="lang" id="langbtn" hreflang="en" title="English version">EN</a>
   </nav>
 </header>
@@ -227,7 +234,7 @@
     </div>
     <div class="note">
       A emissão é a mesma para toda a gente, como na televisão: quem entra agora apanha o filme a meio. Os filmes são mudos e passam em silêncio: as músicas acrescentadas às cópias que circulam são recentes e podem ter direitos de autor.
-      <div style="margin-top:8px;opacity:.6">v. 19-11-2026 · 30</div>
+      <div style="margin-top:8px;opacity:.6">v. 19-11-2026 · 31</div>
     </div>
   </aside>
 </main>
@@ -2547,6 +2554,14 @@
   <p class="foot">Textos originais, escritos a partir dos livros de referência; as citações curtas indicam sempre o autor. As ligações “onde ver” vêm da Filmoteca.</p>
 </section>
 
+<section class="page" id="v-pesquisa" hidden>
+  <div class="kicker">Pesquisa</div>
+  <h1>Procurar<br><i>em todo o site</i></h1>
+  <p class="lede">Escreve um nome, um título, um movimento ou uma ideia: aparecem os cineastas, as obras, os capítulos do percurso, os conceitos e os filmes da Filmoteca onde essa palavra surge.</p>
+  <div class="filters"><input id="sq" type="search" placeholder="Por exemplo: Deren, flicker, surrealismo…" aria-label="Pesquisar"></div>
+  <div id="sres"></div>
+</section>
+
 <section class="page wide" id="v-filmoteca" hidden>
   <div class="kicker">Filmoteca</div>
   <h1>Os filmes<br><i>e onde os encontrar</i></h1>
@@ -3152,6 +3167,24 @@ document.querySelectorAll('#v-obras .work').forEach(w => { const ft = w.querySel
     c.appendChild(d);
   });
 })();
+let SIDX=null;
+function doSearch(){
+  const norm=x=>(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  if(!SIDX){ SIDX=[];
+    const add=(g,sel,href,title,sub)=>document.querySelectorAll(sel).forEach(e=>{ if(!e.id&&href) return; SIDX.push({g,href:href?href(e):'#filmoteca',t:title(e),s:sub(e),x:norm(e.textContent)}); });
+    add(T('Cineastas'),'#v-cineastas .person',e=>'#'+e.id,e=>e.querySelector('h2').innerHTML,e=>e.querySelector('.kicker').textContent);
+    add(T('Obras'),'#v-obras .work',e=>'#'+e.id,e=>e.querySelector('h2').innerHTML,e=>e.querySelector('.kicker').textContent);
+    add(T('Percurso'),'#v-percurso .chap',e=>'#'+e.id,e=>e.querySelector('h2').textContent,e=>(e.querySelector('.kicker')||{}).textContent||'');
+    add(T('Conceitos'),'#v-conceitos .concept',e=>'#'+e.id,e=>e.querySelector('h2').textContent,e=>'');
+    FILMOTECA.forEach(f=>SIDX.push({g:T('Filmoteca'),href:'#filmoteca',fq:f.t,t:'<i>'+f.t+'</i>',s:f.d+' · '+f.y,x:norm(f.t+' '+(f.t0||'')+' '+f.d)}));
+  }
+  const q=norm($('sq').value.trim()), out=$('sres');
+  if(q.length<2){ out.innerHTML=''; return; }
+  const words=q.split(/\s+/), groups={};
+  for(const r of SIDX){ if(words.every(w=>r.x.includes(w))){ (groups[r.g]=groups[r.g]||[]).push(r); } }
+  const names=Object.keys(groups);
+  out.innerHTML = names.length ? names.map(g=>{ const L=groups[g]; return `<h3>${g} (${L.length})</h3><ul>`+L.slice(0,40).map(r=>`<li><a href="${r.href}"${r.fq?` data-fq="${r.fq.replace(/"/g,'&quot;')}"`:''}>${r.t}</a>${r.s?`<small>${r.s}</small>`:''}</li>`).join('')+(L.length>40?`<li><small>… ${L.length-40} ${T('mais')}</small></li>`:'')+'</ul>'; }).join('') : `<p>${T('Nada encontrado.')}</p>`;
+}
 function showPerson(h){
   const p = showList('#v-cineastas .person','cintro','pidx','cinnav','cineastas',h);
   if (p && !p._w){ p._w = 1; const ws = [...document.querySelectorAll(`#v-obras .work[data-by~="${p.id}"]`)];
@@ -3179,18 +3212,19 @@ function showChapter(h){
 function route(){
   const h = (location.hash||'#canal').slice(1);
   const v0 = h.startsWith('canal-') ? setChannel(h.slice(6)) : false;
-  const v = h.startsWith('percurso') ? 'percurso' : h.startsWith('conceito') ? 'conceitos' : h.startsWith('cineasta') ? 'cineastas' : h.startsWith('obra') ? 'obras' : h==='filmoteca' ? 'filmoteca' : h==='onde-ver' ? 'onde' : 'canal';
+  const v = h.startsWith('percurso') ? 'percurso' : h.startsWith('conceito') ? 'conceitos' : h.startsWith('cineasta') ? 'cineastas' : h.startsWith('obra') ? 'obras' : h==='filmoteca' ? 'filmoteca' : h==='onde-ver' ? 'onde' : h==='pesquisa' ? 'pesquisa' : 'canal';
   if (v !== view){
     view = v;
     document.querySelectorAll('main,.page').forEach(el => el.hidden = el.id !== 'v-'+v);
     document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.v===v));
-    document.title = 'experimentalcinema.net — ' + T({canal:'Canal',percurso:'Percurso',conceitos:'Conceitos',cineastas:'Cineastas',obras:'Obras',filmoteca:'Filmoteca',onde:'Onde ver'}[v]);
+    document.title = 'experimentalcinema.net — ' + T({canal:'Canal',percurso:'Percurso',conceitos:'Conceitos',cineastas:'Cineastas',obras:'Obras',filmoteca:'Filmoteca',onde:'Onde ver',pesquisa:'Pesquisa'}[v]);
     if (v==='canal'){ current=-1; render(); resize(); }
     else if (vid){ vid.pause(); vid.removeAttribute('src'); vid.load(); vid.remove(); vid=null; }
   } else if (v==='canal' && v0){ current=-1; render(); }
   if (v==='filmoteca'){ buildFilmoteca(); if (pendingFch!==null||pendingFq!==null){ if (pendingFch!==null) $('fch').value=pendingFch; if (pendingFq!==null){ $('fq').value=pendingFq; if (pendingFch===null) $('fch').value=''; } pendingFch=pendingFq=null; buildFilmoteca(); } }
   if (v==='cineastas') showPerson(h);
   if (v==='obras') showWork(h);
+  if (v==='pesquisa'){ const s=$('sq'); if(!s._on){ s._on=1; s.addEventListener('input',doSearch); } setTimeout(()=>s.focus(),50); }
   if (v==='percurso') showChapter(h);
   if (v!=='canal'){ fillFilmCards(); const el=document.getElementById(h); if (el && h.startsWith('conceito-')) el.scrollIntoView(); else scrollTo(0,0); }
 }
