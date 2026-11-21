@@ -76,6 +76,13 @@
   .cidx a{display:block;padding:8px 0;font-family:var(--serif);font-size:19px;text-decoration:none}
   .cidx a:hover{color:var(--accent)}
   @media (max-width:600px){.cidx{columns:1}}
+  .tld{margin:28px 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  .tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+  .tl li{position:relative;display:flex;gap:14px;padding:8px 0 8px 16px}
+  .tl li::before{content:'';position:absolute;left:-6px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+  .tl .y{flex:0 0 3.2em;font-variant-numeric:tabular-nums;font-weight:600}
+  .tl p{margin:0}
+  .tl .go{white-space:nowrap;font-size:.85em}
   .pidx{list-style:none;border-top:1px solid var(--line);margin:24px 0 12px}
   .pidx li{border-bottom:1px solid var(--line)}
   .pidx a{display:block;padding:12px 0;text-decoration:none}
@@ -184,6 +191,7 @@
   <nav>
     <a href="#canal" data-v="canal" class="on">Canal</a>
     <a href="#percurso" data-v="percurso">Percurso</a>
+    <a href="#cronologia" data-v="cronologia">Cronologia</a>
     <a href="#cineastas" data-v="cineastas">Cineastas</a>
     <a href="#obras" data-v="obras">Obras</a>
     <a href="#conceitos" data-v="conceitos">Conceitos</a>
@@ -234,7 +242,7 @@
     </div>
     <div class="note">
       A emissão é a mesma para toda a gente, como na televisão: quem entra agora apanha o filme a meio. Os filmes são mudos e passam em silêncio: as músicas acrescentadas às cópias que circulam são recentes e podem ter direitos de autor.
-      <div style="margin-top:8px;opacity:.6">v. 21-11-2026 · 38</div>
+      <div style="margin-top:8px;opacity:.6">v. 21-11-2026 · 39</div>
     </div>
   </aside>
 </main>
@@ -3076,6 +3084,87 @@
   <div id="sres"></div>
 </section>
 
+<section class="page" id="v-cronologia" hidden>
+  <div class="kicker">Cronologia</div>
+  <h1>Uma história<br><i>em datas</i></h1>
+  <p class="lede">Os momentos que marcaram o cinema experimental, dos Lumière ao digital. Cada data leva à obra, ao cineasta ou ao capítulo do percurso onde a história é contada.</p>
+  <h3 class="tld">Década de 1890</h3><ol class="tl">
+  <li><span class="y">1895</span><p>Os irmãos Lumière fazem as primeiras projeções públicas pagas, em Paris. <a class="go" href="#percurso-antes">no percurso →</a></p></li>
+  </ol>
+  <h3 class="tld">Década de 1900</h3><ol class="tl">
+  <li><span class="y">1902</span><p>Georges Méliès faz <i>Le Voyage dans la Lune</i>: o truque como linguagem. <a class="go" href="#percurso-antes">no percurso →</a></p></li>
+  </ol>
+  <h3 class="tld">Década de 1910</h3><ol class="tl">
+  <li><span class="y">1910</span><p>Por esta altura, em Itália, Bruno Corra e Arnaldo Ginna pintam diretamente na película os primeiros filmes abstratos, hoje perdidos. <a class="go" href="#percurso-antes">no percurso →</a></p></li>
+  <li><span class="y">1916</span><p>Nasce o dadaísmo, no Cabaret Voltaire, em Zurique. <a class="go" href="#percurso-dada">no percurso →</a></p></li>
+  </ol>
+  <h3 class="tld">Década de 1920</h3><ol class="tl">
+  <li><span class="y">1921</span><p>Walter Ruttmann estreia <i>Lichtspiel Opus I</i>, um dos primeiros filmes abstratos mostrados em público. <a class="go" href="#cineasta-ruttmann">ver o cineasta →</a></p></li>
+  <li><span class="y">1921</span><p>Hans Richter começa <i>Rhythmus 21</i>. <a class="go" href="#obra-rhythmus">ver a obra →</a></p></li>
+  <li><span class="y">1923</span><p><i>Le Retour à la raison</i>, de Man Ray, acaba em pancadaria numa soirée dadaísta. <a class="go" href="#obra-retour">ver a obra →</a></p></li>
+  <li><span class="y">1924</span><p>Fernand Léger e Dudley Murphy fazem <i>Ballet mécanique</i>; René Clair faz <i>Entr’acte</i>. <a class="go" href="#obra-ballet">ver a obra →</a></p></li>
+  <li><span class="y">1925</span><p>Sessão <i>Der absolute Film</i>, em Berlim: Eggeling, Richter, Ruttmann, Léger e Clair no mesmo programa. <a class="go" href="#percurso-absoluto">no percurso →</a></p></li>
+  <li><span class="y">1927</span><p>Ruttmann faz <i>Berlim, sinfonia de uma cidade</i>. <a class="go" href="#obra-berlim">ver a obra →</a></p></li>
+  <li><span class="y">1928</span><p><i>La Coquille et le clergyman</i>, de Germaine Dulac, sobre argumento de Artaud. <a class="go" href="#obra-coquille">ver a obra →</a></p></li>
+  <li><span class="y">1929</span><p>Buñuel e Dalí fazem <i>Un chien andalou</i>; Vertov faz <i>O Homem da Câmara de Filmar</i>; congresso de La Sarraz. <a class="go" href="#obra-chien">ver a obra →</a></p></li>
+  </ol>
+  <h3 class="tld">Década de 1930</h3><ol class="tl">
+  <li><span class="y">1930</span><p>Cocteau filma <i>Le Sang d’un poète</i>; o escândalo de <i>L’Âge d’or</i> adia a estreia. <a class="go" href="#obra-sang">ver a obra →</a></p></li>
+  <li><span class="y">1931</span><p>Mário Peixoto faz <i>Limite</i>, no Rio de Janeiro. <a class="go" href="#percurso-outros">no percurso →</a></p></li>
+  <li><span class="y">1935</span><p>Len Lye faz <i>A Colour Box</i>, pintado diretamente na película, para os correios britânicos. <a class="go" href="#percurso-animacao">no percurso →</a></p></li>
+  <li><span class="y">1936</span><p>Joseph Cornell remonta um filme de Hollywood em <i>Rose Hobart</i>. <a class="go" href="#percurso-americanos">no percurso →</a></p></li>
+  </ol>
+  <h3 class="tld">Década de 1940</h3><ol class="tl">
+  <li><span class="y">1943</span><p>Maya Deren e Alexander Hammid fazem <i>Meshes of the Afternoon</i>. <a class="go" href="#obra-meshes">ver a obra →</a></p></li>
+  <li><span class="y">1947</span><p>Kenneth Anger, com dezassete anos, faz <i>Fireworks</i>. <a class="go" href="#obra-fireworks">ver a obra →</a></p></li>
+  <li><span class="y">1949</span><p>Norman McLaren e Evelyn Lambart pintam <i>Begone Dull Care</i> no National Film Board do Canadá. <a class="go" href="#obra-begone">ver a obra →</a></p></li>
+  </ol>
+  <h3 class="tld">Década de 1950</h3><ol class="tl">
+  <li><span class="y">1951</span><p>Isidore Isou apresenta em Cannes o filme letrista <i>Traité de bave et d’éternité</i>. <a class="go" href="#percurso-underground">no percurso →</a></p></li>
+  <li><span class="y">1958</span><p>Bruce Conner faz <i>A Movie</i>; Brakhage, <i>Anticipation of the Night</i>; Kubelka, <i>Schwechater</i>. <a class="go" href="#obra-amovie">ver a obra →</a></p></li>
+  </ol>
+  <h3 class="tld">Década de 1960</h3><ol class="tl">
+  <li><span class="y">1960</span><p>Kubelka termina <i>Arnulf Rainer</i>; em Nova Iorque forma-se o New American Cinema Group. <a class="go" href="#obra-arnulf">ver a obra →</a></p></li>
+  <li><span class="y">1962</span><p>Funda-se a Film-Makers’ Cooperative, em Nova Iorque; manifesto de Oberhausen. <a class="go" href="#percurso-circulacao">no percurso →</a></p></li>
+  <li><span class="y">1963</span><p>Brakhage faz <i>Mothlight</i>; Jack Smith, <i>Flaming Creatures</i>; Anger, <i>Scorpio Rising</i>. <a class="go" href="#obra-mothlight">ver a obra →</a></p></li>
+  <li><span class="y">1964</span><p>Warhol filma <i>Empire</i>; <i>Flaming Creatures</i> é apreendido pela polícia. <a class="go" href="#obra-empire">ver a obra →</a></p></li>
+  <li><span class="y">1965</span><p>Nam June Paik mostra em Nova Iorque as primeiras gravações com uma câmara de vídeo portátil. <a class="go" href="#percurso-expandido">no percurso →</a></p></li>
+  <li><span class="y">1966</span><p>Tony Conrad faz <i>The Flicker</i>; funda-se a London Film-Makers’ Co-op e o Canyon Cinema. <a class="go" href="#obra-flicker">ver a obra →</a></p></li>
+  <li><span class="y">1967</span><p>Michael Snow faz <i>Wavelength</i>, que ganha o festival de Knokke; Schneemann termina <i>Fuses</i>. <a class="go" href="#obra-wavelength">ver a obra →</a></p></li>
+  <li><span class="y">1968</span><p>Matsumoto Toshio faz <i>For the Damaged Right Eye</i>; VALIE EXPORT, <i>Tapp und Tastkino</i>. <a class="go" href="#cineasta-matsumoto">ver o cineasta →</a></p></li>
+  <li><span class="y">1969</span><p>P. Adams Sitney dá nome ao cinema estrutural. <a class="go" href="#percurso-estrutural">no percurso →</a></p></li>
+  </ol>
+  <h3 class="tld">Década de 1970</h3><ol class="tl">
+  <li><span class="y">1970</span><p>Frampton faz <i>Zorns Lemma</i>; abre a Anthology Film Archives; Youngblood publica <i>Expanded Cinema</i>. <a class="go" href="#obra-zorns">ver a obra →</a></p></li>
+  <li><span class="y">1972</span><p>Mekas faz <i>Reminiscences of a Journey to Lithuania</i>; Joan Jonas, <i>Vertical Roll</i>. <a class="go" href="#obra-reminiscences">ver a obra →</a></p></li>
+  <li><span class="y">1973</span><p>Anthony McCall faz <i>Line Describing a Cone</i>. <a class="go" href="#percurso-expandido">no percurso →</a></p></li>
+  <li><span class="y">1975</span><p>Akerman faz <i>Jeanne Dielman</i>; Laura Mulvey publica “Visual Pleasure and Narrative Cinema”; Lis Rhodes, <i>Light Music</i>. <a class="go" href="#obra-jeanne">ver a obra →</a></p></li>
+  <li><span class="y">1979</span><p>Na exposição “Film as Film”, em Londres, as cineastas retiram as suas obras em protesto. <a class="go" href="#percurso-politico">no percurso →</a></p></li>
+  </ol>
+  <h3 class="tld">Década de 1980</h3><ol class="tl">
+  <li><span class="y">1982</span><p>Funda-se a Light Cone, em Paris; nasce o Channel 4, que financia coletivos independentes. <a class="go" href="#percurso-circulacao">no percurso →</a></p></li>
+  <li><span class="y">1986</span><p>O Black Audio Film Collective faz <i>Handsworth Songs</i>. <a class="go" href="#percurso-politico">no percurso →</a></p></li>
+  </ol>
+  <h3 class="tld">Década de 1990</h3><ol class="tl">
+  <li><span class="y">1993</span><p>Derek Jarman faz <i>Blue</i>; Douglas Gordon, <i>24 Hour Psycho</i>. <a class="go" href="#obra-blue">ver a obra →</a></p></li>
+  <li><span class="y">1996</span><p>Kenneth Goldsmith cria o UbuWeb. <a class="go" href="#percurso-circulacao">no percurso →</a></p></li>
+  <li><span class="y">1999</span><p>Peter Tscherkassky faz <i>Outer Space</i> na câmara escura. <a class="go" href="#obra-outerspace">ver a obra →</a></p></li>
+  </ol>
+  <h3 class="tld">Década de 2000</h3><ol class="tl">
+  <li><span class="y">2002</span><p>Bill Morrison faz <i>Decasia</i> com película em decomposição; funda-se a LUX, em Londres. <a class="go" href="#percurso-contemporaneo">no percurso →</a></p></li>
+  </ol>
+  <h3 class="tld">Década de 2010</h3><ol class="tl">
+  <li><span class="y">2010</span><p>Apichatpong Weerasethakul ganha a Palma de Ouro; Christian Marclay mostra <i>The Clock</i>. <a class="go" href="#percurso-contemporaneo">no percurso →</a></p></li>
+  <li><span class="y">2011</span><p>Tacita Dean projeta <i>FILM</i> no Turbine Hall da Tate Modern. <a class="go" href="#percurso-contemporaneo">no percurso →</a></p></li>
+  <li><span class="y">2012</span><p>A Kodak declara falência; multiplicam-se os laboratórios geridos por artistas. <a class="go" href="#percurso-contemporaneo">no percurso →</a></p></li>
+  <li><span class="y">2016</span><p>Karel Doing inventa a fitografia, imagens feitas por plantas sobre a película. <a class="go" href="#percurso-contemporaneo">no percurso →</a></p></li>
+  </ol>
+  <h3 class="tld">Década de 2020</h3><ol class="tl">
+  <li><span class="y">2026</span><p>Começa a emitir o Canal de experimentalcinema.net. <a class="go" href="#canal">ver o canal →</a></p></li>
+  </ol>
+  <p class="foot">Uma seleção, não uma lista completa. As datas de alguns filmes são discutidas pelos historiadores; seguimos as dos livros de referência.</p>
+</section>
+
 <section class="page wide" id="v-filmoteca" hidden>
   <div class="kicker">Filmoteca</div>
   <h1>Os filmes<br><i>e onde os encontrar</i></h1>
@@ -3726,12 +3815,12 @@ function showChapter(h){
 function route(){
   const h = (location.hash||'#canal').slice(1);
   const v0 = h.startsWith('canal-') ? setChannel(h.slice(6)) : false;
-  const v = h.startsWith('percurso') ? 'percurso' : h.startsWith('conceito') ? 'conceitos' : h.startsWith('cineasta') ? 'cineastas' : h.startsWith('obra') ? 'obras' : h==='filmoteca' ? 'filmoteca' : h==='onde-ver' ? 'onde' : h==='pesquisa' ? 'pesquisa' : 'canal';
+  const v = h.startsWith('percurso') ? 'percurso' : h.startsWith('conceito') ? 'conceitos' : h.startsWith('cineasta') ? 'cineastas' : h.startsWith('obra') ? 'obras' : h==='filmoteca' ? 'filmoteca' : h==='onde-ver' ? 'onde' : h==='pesquisa' ? 'pesquisa' : h==='cronologia' ? 'cronologia' : 'canal';
   if (v !== view){
     view = v;
     document.querySelectorAll('main,.page').forEach(el => el.hidden = el.id !== 'v-'+v);
     document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.v===v));
-    document.title = 'experimentalcinema.net — ' + T({canal:'Canal',percurso:'Percurso',conceitos:'Conceitos',cineastas:'Cineastas',obras:'Obras',filmoteca:'Filmoteca',onde:'Onde ver',pesquisa:'Pesquisa'}[v]);
+    document.title = 'experimentalcinema.net — ' + T({canal:'Canal',percurso:'Percurso',conceitos:'Conceitos',cineastas:'Cineastas',obras:'Obras',filmoteca:'Filmoteca',onde:'Onde ver',pesquisa:'Pesquisa',cronologia:'Cronologia'}[v]);
     if (v==='canal'){ current=-1; render(); resize(); }
     else if (vid){ vid.pause(); vid.removeAttribute('src'); vid.load(); vid.remove(); vid=null; }
   } else if (v==='canal' && v0){ current=-1; render(); }
