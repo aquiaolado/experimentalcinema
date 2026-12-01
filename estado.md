@@ -25,6 +25,8 @@ Site: experimentalcinema.net (Hostinger). Repo: index.html único + en.js. Push 
 - Português de Portugal; conversas curtas; perguntar antes de criar tarefas agendadas.
 - Este projeto trata só do conteúdo; o que é comum aos 7 sites vai para «Gestão dos Sites».
 - Caixa comum: aquiaolado/asfeiras, ramo `fonte`, `docs/comum/caixa/` (ler no início de cada tarefa).
+- REGRA DO PORTÁTIL (1-12-2026, Paulo): no computador dele, os projetos só mexem em `C:\Users\aquia\Desktop\Sites` (podem criar, mudar e organizar pastas e ficheiros e correr scripts lá dentro). Fora dela não mexem em nada, exceto a pasta «scraper de cearte» enquanto as tarefas a usarem no sítio atual.
+- Se mudarem algo que outros projetos usem (mover ou renomear pastas, mudar caminhos, criar tarefas), deixam aviso curto na caixa comum a dizer o que mudou; antes de mexer, leem a caixa.
 
 ## Nota técnica
 O contentor cloud não chega a archive.org nem ao site; verificar via agente web-fetch. Usar `?nocache=...` para ver a versão nova.
